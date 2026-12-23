@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>NBC OD Daily — Procedure Usage</title>
+<style>
+:root{--teal:#00958A;--teal-l:#E4F4F2;--navy:#1F3F66;--ink:#22303C;--mut:#5F6E7B;--line:#E3E8EC;--bg:#F7F8F9;--card:#fff;
+--ok:#1C7C4A;--ok-l:#E6F4EC;--bad:#B93A32;--bad-l:#FBECEA;--warn:#8A5A06;--warn-l:#FBF2DE}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hd{max-width:1180px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hd .ttl{font-weight:700;color:var(--navy);text-align:left}
+.hd nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.hd nav button{padding:8px 12px;border-radius:8px;color:var(--mut);min-height:40px}
+.hd nav button.on{background:var(--teal-l);color:#00665E;font-weight:700}
+.who{font-size:13px;color:var(--mut);text-align:right;line-height:1.35}
+.demo{background:var(--warn-l);color:var(--warn);font-size:13px;text-align:center;padding:6px 14px}
+main{max-width:1180px;margin:auto;padding:24px 20px 96px}
+h1{font-size:23px;color:var(--navy);line-height:1.35}
+h2{font-size:17px;color:var(--navy);margin:28px 0 10px}
+.sub{color:var(--mut);font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.list{display:flex;flex-direction:column;gap:10px}
+.btn{min-height:44px;padding:9px 18px;border-radius:10px;font-weight:700;background:var(--teal);color:#fff;border:1px solid var(--teal)}
+.btn:hover{background:#007F76}.btn.o{background:#fff;color:var(--navy);border-color:#CBD4DB}.btn.o:hover{border-color:var(--navy)}
+.btn.okc{background:#fff;color:var(--ok);border-color:#A9D3BB}.btn.okc.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.badc{background:#fff;color:var(--bad);border-color:#E3B6B2}.btn.badc.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn.s{min-height:38px;padding:5px 13px;font-size:14px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.lnk{color:#00756C;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
+.tag{display:inline-block;font-size:12.5px;padding:1px 9px;border-radius:20px;background:#EDF1F4;color:#44525E;white-space:nowrap}
+.tag.ok{background:var(--ok-l);color:var(--ok)}.tag.bad{background:var(--bad-l);color:var(--bad)}.tag.warn{background:var(--warn-l);color:var(--warn)}.tag.t{background:var(--teal-l);color:#00665E}
+.note{border-radius:10px;padding:11px 14px;font-size:14px;background:#EFF3F6;margin:12px 0}.note.bad{background:var(--bad-l);color:#8A2820}.note.warn{background:var(--warn-l);color:#6E4804}.note.ok{background:var(--ok-l);color:#155F38}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:26px}
+.home button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:left;min-height:138px;display:flex;flex-direction:column;gap:6px}
+.home button:hover{border-color:var(--teal)}.home b{font-size:18px;color:var(--navy)}.home span{color:var(--mut);font-size:14px}
+.task .t1{font-weight:700;font-size:16px;overflow-wrap:anywhere}.task .m{color:var(--mut);font-size:14px;margin-top:2px}
+.task{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.task>.g{flex:1;min-width:230px}
+label.f{display:block;font-weight:700;margin:20px 0 7px}label.f small{font-weight:400;color:var(--mut)}
+input[type=text],input[type=password],input[type=date],input[type=time],input[type=number],input[type=search],select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid #CBD4DB;border-radius:10px;background:#fff}
+.row input,.row select{width:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 14px;border:1px solid #CBD4DB;border-radius:22px;background:#fff}.chip.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.opt{display:block;width:100%;text-align:left;border:1px solid #CBD4DB;border-radius:11px;padding:11px 14px;margin-bottom:8px;background:#fff}
+.opt.on{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:var(--teal-l)}.opt b{display:block}.opt span{font-size:13.5px;color:var(--mut)}
+.res{border:1px solid var(--line);border-radius:10px;margin-top:6px;overflow:hidden}.res button{display:block;width:100%;text-align:left;padding:10px 13px;border-bottom:1px solid var(--line);background:#fff}.res button:last-child{border:0}.res button:hover{background:var(--teal-l)}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0}.ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--teal)}
+#sheet{position:fixed;inset:0;background:rgba(25,40,55,.42);z-index:50;display:none;justify-content:center;align-items:flex-start;overflow:auto;padding:26px 12px}
+#sheet.on{display:flex}.sh{background:#fff;border-radius:16px;width:100%;max-width:640px;padding:22px}
+.sf{display:flex;gap:10px;justify-content:flex-end;margin-top:24px;flex-wrap:wrap}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;color:var(--mut);font-weight:700;font-size:13px;white-space:nowrap}th,td{padding:9px 13px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border:0}.n{text-align:right;font-variant-numeric:tabular-nums}
+.board{background:#fff;border:1px solid var(--line);border-radius:12px;overflow-x:auto}.board svg{display:block;width:100%;min-width:860px;height:auto}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:15}.bar>div{max-width:1180px;margin:auto;padding:10px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 20px;border-radius:10px;z-index:99;display:none;max-width:90vw}#toast.bad{background:var(--bad)}
+.empty{padding:34px 16px;text-align:center;color:var(--mut)}
+body.show header,body.show .demo,body.show .noshow,body.show .bar{display:none!important}body.show main{max-width:none;padding:0}body.show .board{border:0;border-radius:0;min-height:100vh;display:flex;align-items:center;justify-content:center}body.show .board svg{width:min(100vw,177.7vh)}
+.x{display:none}body.show .x{display:block;position:fixed;top:8px;right:10px;opacity:.35;z-index:9}body.show .x:hover{opacity:1}
+@media(max-width:600px){main{padding:18px 14px 110px}h1{font-size:20px}#sheet{padding:0}.sh{border-radius:0;min-height:100vh;padding:18px 16px}.who{text-align:left}}
+@media print{@page{size:A4 landscape;margin:8mm}header,.demo,.noshow,.bar,#toast,#sheet,.x{display:none!important}main{padding:0;max-width:none}.board{border:0;overflow:visible}.board svg{min-width:0}}
+</style></head><body>
+<div class="demo" id="demo" hidden>โหมดทดลอง — ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น ยังไม่แชร์กับเครื่องอื่น</div>
+<header><div class="hd"><button class="ttl" onclick="go('home')">OD Daily</button><nav id="nav" aria-label="เมนูหลัก"></nav><div class="who" id="who"></div></div></header>
+<main id="main"></main><div id="sheet"></div><div id="toast" role="status"></div>
+<script>
+/* ================= NBC OD Daily v1.0 =================
+   ใส่ค่า Firebase ของโปรเจกต์ใหม่ตรงนี้ · ถ้าเป็น null ระบบทำงานเป็น "โหมดทดลอง" เก็บในเครื่องนี้เท่านั้น */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAFNdQdgBNKLxsb6kKaIEpwTso7F4sOanA",
+  authDomain: "nbc-od-daily.firebaseapp.com",
+  projectId: "nbc-od-daily",
+  storageBucket: "nbc-od-daily.firebasestorage.app",
+  messagingSenderId: "988805714907",
+  appId: "1:988805714907:web:ab7fee6416c6b3f9b48dfe"
+};
+/* ตัวอย่าง:
+const FIREBASE_CONFIG = {
+  apiKey: "...", authDomain: "nbc-od-daily.firebaseapp.com", projectId: "nbc-od-daily", appId: "..."
+};
+*/
+const APP_VERSION='1.0', FB_VER='11.1.0', MAIL_DOMAIN='nbc-od.local', IDLE_MIN=30;
+const DEF_CFG={dayStart:'07:00',nightStart:'19:00',target:98.5,minTasks:8,sampleMin:3,samplePct:10,
+ areas:[{k:'Fermentation',line:'LA'},{k:'Purification',line:'LA'},{k:'Lactide',line:'LP'},{k:'Polymer',line:'LP'},{k:'Utility',line:''},{k:'Other',line:''}]};
+const LINES={LA:'Lactic Acid',LP:'Lactide & Polymer','':'ยังไม่กำหนด'};
+const ROLES={tech:'Production Technician',senior:'Senior Technician',manager:'Production Manager',viewer:'Leadership (ดูอย่างเดียว)',admin:'ผู้ดูแลระบบ'};
+/* คีย์ตรงกับ WP_BASIS ใน NBC TMS — ห้ามเปลี่ยน */
+const BASIS={approved:{t:'มี Procedure',en:'Procedure',c:'ok'},routing:{t:'Routing',en:'In routing',c:'t'},swp:{t:'SWP',en:'SWP',c:'t'},
+ temporary:{t:'Short Procedure',en:'Short Procedure',c:'warn'},draft:{t:'Draft ยังไม่อนุมัติ',en:'Draft',c:'bad'},none:{t:'ทำโดยไม่มีเอกสาร',en:'No document',c:'bad'},hold:{t:'พักงาน รอเอกสาร',en:'On hold',c:'warn'}};
+/* เกณฑ์ 7 ข้อ = QC7 ใน NBC TMS (c1–c7) */
+const QC7=[{k:'c1',th:'ไม่ใช่ฉบับล่าสุดที่อนุมัติ',en:'Outdated revision used'},{k:'c2',th:'ไม่มี Procedure ที่หน้างานขณะทำงาน',en:'Not at the worksite'},
+ {k:'c3',th:'Step แรก: วันที่ / เวลา / ชื่อย่อ ไม่ครบ',en:'First step not recorded'},{k:'c4',th:'Step ระหว่างกลาง: เซ็นชื่อย่อไม่ครบ',en:'Intermediate steps not initialed'},
+ {k:'c5',th:'Step สุดท้าย: วันที่ / เวลา / ชื่อย่อ ไม่ครบ',en:'Last step not recorded'},{k:'c6',th:'ไม่ทำตามลำดับ หรือกรอกย้อนหลัง',en:'Filled in after the fact'},
+ {k:'c7',th:'ไม่ส่งคืนตามจุดที่กำหนดทันที',en:'Not returned as required'}];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>'odd'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const p2=n=>String(n).padStart(2,'0');
+/* ใช้เวลาท้องถิ่นเสมอ — toISOString() ให้วัน UTC ซึ่งช่วง 00:00–07:00 น. ไทยจะเป็นเมื่อวาน */
+const ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const addD=(s,n)=>{const[a,b,c]=s.split('-').map(Number);return ymd(new Date(a,b-1,c+n));};
+const thD=s=>s?s.split('-').reverse().join('/'):'—';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const enD=s=>{const[a,b,c]=s.split('-');return +c+' '+MON[b-1]+' '+a;};
+const now=()=>new Date().toISOString();
+const hm=s=>{if(!s)return'';const d=new Date(s);return p2(d.getHours())+':'+p2(d.getMinutes());};
+const norm=s=>String(s||'').toLowerCase().trim();
+const shT=s=>s==='day'?'กะกลางวัน':'กะกลางคืน';
+let S={tasks:{},shifts:{},verify:{},users:{},log:[],cfg:{...DEF_CFG},master:{emp:[],proc:[],cal:{},at:''}};
+let U=null;
+const cfg=()=>({...DEF_CFG,...S.cfg});
+
+/* ---------- กะ: กะกลางคืนที่ข้ามเที่ยงคืนนับเป็นวันที่ "เริ่มกะ" ---------- */
+function shiftNow(d=new Date()){const t=p2(d.getHours())+':'+p2(d.getMinutes()),c=cfg();
+ if(t>=c.nightStart)return{date:ymd(d),shift:'night'};
+ if(t<c.dayStart)return{date:addD(ymd(d),-1),shift:'night'};
+ return{date:ymd(d),shift:'day'};}
+const crewsOn=(date,sh)=>{const r=S.master.cal&&S.master.cal[date];return r?Object.keys(r).filter(c=>r[c]===sh):[];};
+const skey=(date,sh,crew)=>date+'_'+sh+'_'+crew;
+/* กะที่ "ต้องมีรายงาน" ของวันนั้น: จากปฏิทินกะ ถ้าไม่มีปฏิทินถือว่า 2 กะ */
+function expected(date){const r=S.master.cal&&S.master.cal[date];
+ const got=Object.values(S.shifts).filter(s=>s.date===date);
+ const L=got.map(s=>({shift:s.shift,crew:s.crew,s}));
+ ['day','night'].forEach(sh=>{ if(r){crewsOn(date,sh).forEach(c=>{if(!L.some(x=>x.shift===sh&&x.crew===c))L.push({shift:sh,crew:c,s:null});});}
+  else if(!L.some(x=>x.shift===sh))L.push({shift:sh,crew:'?',s:null});});
+ return L.sort((a,b)=>(a.shift+a.crew).localeCompare(b.shift+b.crew));}
+function shiftStarted(date,sh){const n=shiftNow();return date<n.date||(date===n.date&&(sh==='day'||n.shift==='night'));}
+
+/* ---------- ข้อมูลหลัก ---------- */
+const emp=id=>S.master.emp.find(e=>e.id===id);
+const eName=id=>{const e=emp(id);return e?(e.nick?e.nick+' · ':'')+e.name.replace(/\s*\(.*\)\s*$/,''):'(ไม่พบในทะเบียน)';};
+const proc=id=>S.master.proc.find(p=>p.id===id);
+const pBasis=p=>p.dt==='draft'?'draft':p.dt==='routing'?'routing':p.dt==='temporary'?'temporary':p.dt==='pending'?'none':'approved';
+const isTh=s=>/[\u0E00-\u0E7F]/.test(s||'');
+/* ในทะเบียนมีทั้งแถวที่ชื่ออังกฤษอยู่ช่อง title และช่อง titleEn จึงเลือกช่องที่ไม่มีอักษรไทย */
+const tEn=t=>{const p=proc(t.procId);if(p){if(p.t&&!isTh(p.t))return p.t;if(p.te&&!isTh(p.te))return p.te;}return t.title;};
+const lineOf=area=>{const a=cfg().areas.find(x=>x.k===area);return a?a.line:'';};
+const tline=t=>lineOf(t.area);
+const inLine=(t,l)=>!l||tline(t)===l||tline(t)==='';
+
+/* ---------- การนับคะแนน: สูตรเดียวกับ wpStat ใน NBC TMS (ฉบับที่ถูกต้อง ÷ ฉบับที่ต้องมี) ---------- */
+const counts=t=>t.basis!=='hold'&&!t.carry;
+const needDoc=t=>counts(t)&&t.basis!=='none';
+const docsOf=t=>(t.vf&&t.vf.r==='disagree'&&t.vf.docs)||(t.chk&&t.chk.docs)||[];
+const seniorOk=t=>!!(t.chk&&t.chk.docs.every(d=>d.s==='ok'));
+function calc(L){const r={tasks:0,n:0,ret:0,ok:0,bad:0,miss:0,nodoc:0,hold:0,short:0,swp:0,late:0,unchecked:0,smp:0,vf:0,agree:0,fail:{},carry:0};
+ L.forEach(t=>{ if(t.basis==='hold'){r.hold++;return;} if(t.carry){r.carry++;return;}
+  r.tasks++; const n=Math.max(1,+t.n||1); r.n+=n; if(t.late)r.late++;
+  if(t.basis==='none'){r.nodoc++;return;} if(t.basis==='temporary')r.short++; if(t.basis==='swp')r.swp++;
+  if(!t.chk){r.unchecked++;return;}
+  docsOf(t).forEach(d=>{ if(d.s==='miss'){r.miss++;return;} r.ret++;
+   if(d.s==='ok'&&t.basis!=='draft')r.ok++; else{r.bad++;(t.basis==='draft'?['c1']:d.f||[]).forEach(k=>r.fail[k]=(r.fail[k]||0)+1);if(d.x)r.fail.x=(r.fail.x||0)+1;}});
+  if(t.smp){r.smp++;if(t.vf){r.vf++;if(t.vf.r==='agree')r.agree++;}}});
+ r.score=r.n?Math.round(r.ok/r.n*1000)/10:null; return r;}
+/* คะแนนที่รายงานออก นับเฉพาะกะที่ Senior ปิดการตรวจแล้ว — กะที่ยังไม่ตรวจต้องไม่ถูกนับเป็นศูนย์หรือเป็นผ่าน */
+const checkedShift=t=>{const s=S.shifts[t.sk];return !!s&&s.st==='checked';};
+const tasksOf=(from,to,line)=>Object.values(S.tasks).filter(t=>t.date>=from&&t.date<=to&&inLine(t,line)).sort((a,b)=>(a.date+a.sk+a.at).localeCompare(b.date+b.sk+b.at));
+const scored=(from,to,line)=>tasksOf(from,to,line).filter(checkedShift);
+function people(L){const m={};L.filter(needDoc).forEach(t=>docsOf(t).forEach(d=>(d.u&&d.u.length?d.u:t.people).forEach(id=>{
+  const p=m[id]=m[id]||{id,n:0,ok:0,bad:0,miss:0,f:{}};p.n++;
+  if(d.s==='miss')p.miss++;else if(d.s==='ok'&&t.basis!=='draft')p.ok++;else{p.bad++;(d.f||[]).forEach(k=>p.f[k]=(p.f[k]||0)+1);}})));
+ return Object.values(m).sort((a,b)=>(b.bad+b.miss)-(a.bad+a.miss)||b.n-a.n);}
+
+/* ================= ที่เก็บข้อมูล: เครื่องนี้ (ทดลอง) หรือ Firestore ================= */
+const clean=o=>JSON.parse(JSON.stringify(o));
+const LK='nbc_od_daily_demo';
+const Local={demo:true,
+ async init(){let d=null;try{d=JSON.parse(localStorage.getItem(LK));}catch(e){} if(d)S=Object.assign(S,d);else{seedDemo();this.flush();}},
+ flush(){try{localStorage.setItem(LK,JSON.stringify(S));}catch(e){toast('พื้นที่ในเครื่องเต็ม บันทึกไม่สำเร็จ',1);}},
+ async put(w){w.forEach(([c,id,v])=>{ if(c==='meta'){S[id]=clean(v);return;} if(c==='log'){S.log.unshift(clean(v));S.log=S.log.slice(0,300);return;}
+   if(v===null)delete S[c][id];else S[c][id]=clean(v);});this.flush();render();},
+ async range(){}, async logout(){}, async createUser(u){await this.put([['users',u.code,u]]);}, async resetPin(){}, async loadLog(){return S.log;}};
+
+const Fire={demo:false,subs:[],from:null,
+ async init(){const b='https://www.gstatic.com/firebasejs/'+FB_VER+'/firebase-';
+  for(const f of['app','auth','firestore'])await new Promise((ok,no)=>{const s=document.createElement('script');s.src=b+f+'-compat.js';s.onload=ok;s.onerror=()=>no(new Error('โหลด Firebase ไม่ได้ ตรวจอินเทอร์เน็ตหรือ Firewall'));document.head.appendChild(s);});
+  this.setup();},
+ setup(){firebase.initializeApp(FIREBASE_CONFIG);this.db=firebase.firestore();this.au=firebase.auth();
+  this.db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+  /* เครื่องในห้องควบคุมใช้ร่วมกัน: ปิดเบราว์เซอร์ = ออกจากระบบ */
+  this.au.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(()=>{});
+  this.au.onAuthStateChanged(async u=>{ if(!u||this.busy)return; try{await this.enter(u);}catch(e){toast(errT(e),1);} });},
+ async login(code,pin){code=code.trim().toUpperCase();this.busy=true;try{
+   const l=await this.db.doc('logins/'+code).get(); const v=l.exists?l.data().v:1;
+   const c=await this.au.signInWithEmailAndPassword(this.mail(code,v),pin); await this.enter(c.user);}finally{this.busy=false;}},
+ mail:(c,v)=>c.toLowerCase()+'.'+v+'@'+MAIL_DOMAIN,
+ async enter(u){const d=await this.db.doc('users/'+u.uid).get();
+  if(!d.exists||!d.data().active){await this.au.signOut();throw new Error('บัญชีนี้ยังไม่เปิดใช้งาน ติดต่อผู้ดูแลระบบ');}
+  U={...d.data(),uid:u.uid};this.stop();
+  const m=async(k)=>{const x=await this.db.doc('master/'+k).get();return x.exists?x.data():null;};
+  const[e,p,c,cf]=await Promise.all([m('emp'),m('proc'),m('cal'),m('cfg')]);
+  S.master={emp:e?e.list:[],proc:p?p.list:[],cal:c?c.days:{},at:e?e.at:''};S.cfg=cf||{...DEF_CFG};
+  this.from=null;this.range(addD(ymd(new Date()),-20));
+  if(U.role==='admin')this.subs.push(this.db.collection('users').onSnapshot(q=>{S.users={};q.forEach(d=>S.users[d.id]={...d.data(),uid:d.id});render();},e=>toast(errT(e),1)));
+  V=homeFor(U.role);render();},
+ stop(){this.subs.forEach(f=>f());this.subs=[];(this.rs||[]).forEach(f=>f());this.rs=[];},
+ range(from){ if(this.from&&from>=this.from)return; this.from=from;(this.rs||[]).forEach(f=>f());
+  this.rs=['tasks','shifts','verify'].map(c=>this.db.collection(c).where('date','>=',from).onSnapshot(q=>{q.docChanges().forEach(x=>{if(x.type==='removed')delete S[c][x.doc.id];else S[c][x.doc.id]=x.doc.data();});later();},e=>toast(errT(e),1)));},
+ async put(w){const b=this.db.batch();w.forEach(([c,id,v])=>{
+   if(c==='meta'){ if(id==='cfg'){b.set(this.db.doc('master/cfg'),clean(v));S.cfg=v;}
+     else{b.set(this.db.doc('master/emp'),{list:clean(v.emp),at:v.at});b.set(this.db.doc('master/proc'),{list:clean(v.proc),at:v.at});b.set(this.db.doc('master/cal'),{days:clean(v.cal),at:v.at});S.master=v;}return;}
+   if(c==='log'){b.set(this.db.collection('log').doc(),clean(v));return;}
+   const r=this.db.collection(c).doc(id); if(v===null)b.delete(r);else b.set(r,clean(v));});
+  /* ไม่รอ commit เมื่อออฟไลน์: Firestore เก็บคิวไว้แล้วส่งเองเมื่อกลับมามีเน็ต */
+  const p=b.commit(); if(navigator.onLine)await p;else{p.catch(e=>toast(errT(e),1));toast('ออฟไลน์อยู่ — เก็บไว้ในเครื่อง จะส่งเมื่อมีสัญญาณ');}render();},
+ async logout(){this.stop();S.tasks={};S.shifts={};S.verify={};await this.au.signOut();},
+ /* สร้างบัญชีผ่าน app ตัวที่สอง เพื่อไม่ให้ผู้ดูแลหลุดจากระบบ */
+ async mk(code,v,pin){const a=firebase.initializeApp(FIREBASE_CONFIG,'mk'+Date.now());try{await a.auth().setPersistence('none');const c=await a.auth().createUserWithEmailAndPassword(this.mail(code,v),pin);return c.user.uid;}finally{await a.delete().catch(()=>{});}},
+ async createUser(u,pin){const l=await this.db.doc('logins/'+u.code).get();const v=l.exists?l.data().v+1:1;const id=await this.mk(u.code,v,pin);
+  const o={...u};delete o.uid;await this.put([['users',id,o],['logins',u.code,{v}]]);},
+ async resetPin(u,pin){const l=await this.db.doc('logins/'+u.code).get();const v=(l.exists?l.data().v:1)+1;const id=await this.mk(u.code,v,pin);
+  const o={...u};delete o.uid;await this.put([['users',id,{...o,active:true}],['users',u.uid,{...o,active:false,replaced:true}],['logins',u.code,{v}]]);},
+ async loadLog(){const q=await this.db.collection('log').orderBy('at','desc').limit(100).get();return q.docs.map(d=>d.data());}};
+const DB=FIREBASE_CONFIG?Fire:Local;
+const errT=e=>{const c=e&&e.code||'';if(/password|credential|user-not-found/.test(c))return'รหัสพนักงานหรือ PIN ไม่ถูกต้อง';if(/too-many/.test(c))return'ใส่ PIN ผิดหลายครั้ง ระบบพักบัญชีชั่วคราว รอสักครู่';if(/permission/.test(c))return'ไม่มีสิทธิ์ทำรายการนี้ หรือกะถูกปิดไปแล้ว';if(/network/.test(c))return'เชื่อมต่ออินเทอร์เน็ตไม่ได้';return e&&e.message||String(e);};
+const lg=(act,ref,note)=>['log','',{at:now(),by:U.name,code:U.code,act,ref,note:note||''}];
+let _lt;const later=()=>{clearTimeout(_lt);_lt=setTimeout(render,60);};
+function toast(m,b){const t=$('#toast');t.textContent=m;t.className=b?'bad':'';t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',b?5200:2600);}
+/* ทุกการบันทึกผ่านฟังก์ชันนี้ ถ้าพลาดต้องเห็นเสมอ */
+async function put(w,msg){try{await DB.put(w);if(msg)toast(msg);return true;}catch(e){console.error(e);toast('บันทึกไม่สำเร็จ: '+errT(e),1);return false;}}
+
+/* ================= ข้อมูลสมมติสำหรับโหมดทดลอง (ไม่มีชื่อจริงใด ๆ) ================= */
+function seedDemo(){let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(R()*a.length)];
+ const E=[];['A','B','C','D'].forEach((c,ci)=>{for(let i=1;i<=6;i++)E.push({id:'e'+c+i,code:'DEMO'+(ci+1)+p2(i),name:'ช่างสมมติ '+c+i,nick:'',crew:c,pos:'Production Technician'});
+  E.push({id:'s'+c,code:'DEMOS'+(ci+1),name:'ซีเนียร์สมมติ '+c,nick:'',crew:c,pos:'Senior Technician'});});
+ const P=[['Sampling Tank A','เก็บตัวอย่างถัง A','LA','Purification'],['Seed Vessel Start-Up','เริ่มระบบถังเชื้อ','LA','Fermentation'],['Filter Wash','ล้างชุดกรอง','LA','Purification'],['Broth Transfer','ถ่ายน้ำหมัก','LA','Fermentation'],['Evaporator Check','ตรวจ Evaporator','LA','Purification'],['Reactor Sampling','เก็บตัวอย่าง Reactor','LP','Lactide'],['Pelletizer Start-Up','เริ่มเครื่องตัดเม็ด','LP','Polymer'],['Dryer Operation','เดินเครื่อง Dryer','LP','Polymer'],['Column Drain','ระบาย Column','LP','Lactide'],['Hot Oil Top-Up','เติม Hot oil','LP','Polymer']]
+  .map((x,i)=>({id:'p'+i,no:'DEMO-'+p2(i+1),ref:'',t:x[0],te:x[1],b:x[2],a:x[3],dt:i===7?'routing':'approved',lv:1+i%3,d:'Production'}));
+ const cal={},td=ymd(new Date()),pat=['day','day','day','off','off','off','night','night','night','off','off','off'];
+ for(let i=-40;i<=60;i++){const d=addD(td,i),o={};['A','B','C','D'].forEach((c,k)=>o[c]=pat[(((i+k*3)%12)+12)%12]);cal[d]=o;}
+ S.master={emp:E,proc:P,cal,at:now()};S.cfg=clean(DEF_CFG);
+ const cur=shiftNow();
+ for(let i=-16;i<=0;i++){const d=addD(cur.date,i);['day','night'].forEach(sh=>{ if(d===cur.date&&(sh===cur.shift||cur.shift==='day'))return;
+  crewsOn(d,sh).forEach(c=>{const sk=skey(d,sh,c),last=(d===cur.date||(i===-1&&sh==='night'&&cur.shift==='day')),n=8+Math.floor(R()*4);
+   S.shifts[sk]={id:sk,date:d,shift:sh,crew:c,st:last?'submitted':'checked',subBy:'ช่างสมมติ '+c+'1',subAt:now(),...(last?{}:{chkBy:'ซีเนียร์สมมติ '+c,chkById:'s'+c,chkAt:now()})};
+   for(let k=0;k<n;k++){const p=pick(P),x=R(),basis=x<.05?'none':x<.1?'temporary':x<.15?'swp':pBasis(p),ppl=[...new Set(['e'+c+(1+Math.floor(R()*6)),...(R()<.3?['e'+c+(1+Math.floor(R()*6))]:[])])];
+    const free=basis!=='approved'&&basis!=='routing',id='demo'+sk+k,N=R()<.2?2:1;
+    const t={id,sk,date:d,shift:sh,crew:c,procId:free?'':p.id,title:free?pick(['Flush line to scrubber','Vent hot oil line','Clean strainer']):p.t,basis,ref:basis==='swp'?'SWP-DEMO':'',why:'',area:p.a,people:ppl,n:N,tstart:p2(8+k)+':00',note:'',carry:false,by:'ช่างสมมติ',at:now()};
+    if(!last&&basis!=='none'){t.chk={by:'ซีเนียร์สมมติ '+c,byId:'s'+c,at:now(),docs:Array.from({length:N},()=>{const y=R(),b=.05+(-i)*.009;return y<b*.3?{s:'miss',u:ppl,f:[]}:y<b?{s:'bad',u:ppl,f:[pick(['c3','c4','c4','c5','c6'])],c:''}:{s:'ok',u:ppl,f:[]};})};
+     if(i<-1&&R()<.18){t.smp=true;t.vf=R()<.93||!seniorOk(t)?{r:'agree',by:'ผู้จัดการสมมติ',at:now()}:{r:'disagree',by:'ผู้จัดการสมมติ',at:now(),note:'ชื่อย่อขาด 1 step',docs:t.chk.docs.map(z=>({...z,s:'bad',f:['c4']}))};}}
+    S.tasks[id]=t;}});});
+  if(i<-1)['LA','LP'].forEach(l=>S.verify[d+'_'+l]={id:d+'_'+l,date:d,line:l,st:'signed',by:'ผู้จัดการสมมติ '+l,at:now()});}
+ [['T1','ช่างสมมติ (ทดลอง)','tech','',''],['S1','ซีเนียร์ (ทดลอง)','senior','',''],['M1','ผู้จัดการ Lactic Acid (ทดลอง)','manager','LA',''],['M2','ผู้จัดการ Lactide & Polymer (ทดลอง)','manager','LP',''],['V1','Leadership (ทดลอง)','viewer','',''],['AD','ผู้ดูแลระบบ (ทดลอง)','admin','','']]
+  .forEach(([c,n,ro,l,e])=>S.users[c]={code:c,name:n,role:ro,line:l,empId:e,active:true});
+}
+
+/* ================= หน้าจอ ================= */
+let V='home', sel={}, dash={mode:'day',date:null,line:''}, mgr={date:null,line:''}, admTab='users';
+const homeFor=r=>({tech:'tech',senior:'senior',manager:'manager',viewer:'dash',admin:'home'})[r]||'home';
+const can=v=>!U?false:U.role==='admin'||({tech:['tech','mine'],senior:['tech','senior','dash','mine'],manager:['manager','dash','senior'],viewer:['dash']}[U.role]||[]).includes(v);
+const NAV={tech:'บันทึกงาน',senior:'ตรวจ Procedure',manager:'Verify',dash:'Dashboard',mine:'ผลของฉัน',admin:'ตั้งค่า'};
+const tg=(t,c)=>`<span class="tag ${c||''}">${t}</span>`;
+const bTag=t=>tg(BASIS[t.basis].t,BASIS[t.basis].c);
+const stTag=s=>!s?tg('ยังไม่ส่งรายงาน','bad'):{open:tg('กำลังบันทึก'),submitted:tg('รอ Senior ตรวจ','warn'),checked:tg('ตรวจแล้ว','ok')}[s.st];
+function go(v){if(v!=='home'&&!can(v)){login(v);return;}V=v;scrollTo(0,0);render();}
+function render(){
+ $('#demo').hidden=!DB.demo;
+ $('#nav').innerHTML=U?Object.keys(NAV).filter(can).map(k=>`<button class="${V===k?'on':''}" onclick="go('${k}')">${NAV[k]}</button>`).join(''):'';
+ $('#who').innerHTML=U?`${esc(U.name)}<br>${ROLES[U.role]}${U.line?' · '+LINES[U.line]:''} · <button class="lnk" style="padding:0" onclick="logout()">ออก</button>`:'';
+ const f={home:vHome,tech:vTech,senior:vSenior,manager:vMgr,dash:vDash,mine:vMine,admin:vAdmin}[V];
+ const a=document.activeElement,id=a&&a.closest('main')&&a.id;$('#main').innerHTML=f();if(id&&$('#'+id))$('#'+id).focus({preventScroll:true});}
+const DAY1=()=>shiftNow().date;
+
+function vHome(){const c=[['tech','บันทึกงานประจำกะ','Production Technician','กรอกงานที่ทำ จับคู่ Procedure ระบุผู้ปฏิบัติงาน'],['senior','ตรวจ Procedure','Senior Technician','ตรวจเอกสารที่ส่งคืนและปิดกะ'],['manager','Verify','Production Manager','สุ่มตรวจซ้ำและรับรองผลของวันก่อน'],['dash','Dashboard','ผู้บริหาร / Leadership','คะแนนรายวันและรายงานพร้อมนำเสนอ']];
+ return`<h1>การใช้งาน Procedure ประจำวัน</h1><p class="sub">เลือกหน้าที่ของคุณเพื่อเริ่มงาน</p><div class="home">${c.map(x=>`<button onclick="go('${x[0]}')"><b>${x[1]}</b><span style="color:#00756C;font-weight:700">${x[2]}</span><span>${x[3]}</span></button>`).join('')}</div>
+ <p style="margin-top:22px"><button class="lnk" onclick="go('admin')">ตั้งค่าระบบ (ผู้ดูแล)</button></p><p class="sub" style="margin-top:26px;font-size:13px">OD Daily v${APP_VERSION} · Developed by Kannikar Thaicharoen, Operating Discipline (OD) and Training Coordinator</p>`;}
+
+/* ---------- เข้าสู่ระบบ ---------- */
+let want='home';
+function login(v){want=v;
+ if(DB.demo){sheet(`<h1>ทดลองในบทบาทใด</h1><p class="sub">โหมดทดลองไม่ใช้ PIN ข้อมูลอยู่ในเครื่องนี้เท่านั้น</p><div style="margin-top:16px">${Object.values(S.users).filter(u=>u.active).map(u=>`<button class="opt" onclick="demoIn('${esc(u.code)}')"><b>${esc(u.name)}</b><span>${ROLES[u.role]}${u.line?' · '+LINES[u.line]:''}</span></button>`).join('')}</div>`);return;}
+ sheet(`<h1>เข้าสู่ระบบ</h1><label class="f" for="lc">รหัสพนักงาน</label><input type="text" id="lc" autocapitalize="characters" placeholder="NBC0000"><label class="f" for="lp">PIN 6 หลัก</label><input type="password" id="lp" inputmode="numeric" maxlength="12" onkeydown="if(event.key==='Enter')doLogin()"><div class="note bad" id="le" hidden></div><div class="sf"><button class="btn o" onclick="closeS()">ยกเลิก</button><button class="btn" id="lb" onclick="doLogin()">เข้าสู่ระบบ</button></div>`);$('#lc').focus();}
+function demoIn(c){U={...S.users[c],uid:c};V=can(want)&&want!=='home'?want:homeFor(U.role);closeS();render();}
+async function doLogin(){const b=$('#lb');b.disabled=true;try{await DB.login($('#lc').value,$('#lp').value);if(can(want)&&want!=='home')V=want;closeS();render();}catch(e){b.disabled=false;const x=$('#le');x.hidden=false;x.textContent=errT(e);}}
+async function logout(){U=null;V='home';sel={};mgr={date:null,line:''};dash={mode:'day',date:null,line:''};closeS();await DB.logout();render();}
+
+/* ---------- Sheet ---------- */
+function sheet(h){$('#sheet').innerHTML=`<div class="sh" role="dialog" aria-modal="true">${h}</div>`;$('#sheet').className='on';$('#sheet').scrollTop=0;}
+function closeS(){$('#sheet').className='';$('#sheet').innerHTML='';F=null;D=null;}
+
+/* ================= 1) ช่างบันทึกงาน ================= */
+function curShift(){const n=shiftNow();if(!sel.date)Object.assign(sel,n);if(!sel.crew){const c=crewsOn(sel.date,sel.shift),e=U.empId&&emp(U.empId);sel.crew=c[0]||(e&&e.crew)||'A';}return skey(sel.date,sel.shift,sel.crew);}
+function shiftPick(){const days=[0,-1,-2].map(i=>addD(DAY1(),i));
+ return`<div class="row" style="margin:14px 0"><select id="sd" aria-label="วันที่" onchange="setSh('date',this.value)">${days.map(d=>`<option value="${d}" ${d===sel.date?'selected':''}>${thD(d)}</option>`).join('')}</select>
+ <select id="ss" aria-label="กะ" onchange="setSh('shift',this.value)"><option value="day" ${sel.shift==='day'?'selected':''}>กะกลางวัน</option><option value="night" ${sel.shift==='night'?'selected':''}>กะกลางคืน</option></select>
+ <div class="chips" role="group" aria-label="Crew">${['A','B','C','D'].map(c=>`<button class="chip ${c===sel.crew?'on':''}" onclick="sel.crew='${c}';render()">Crew ${c}</button>`).join('')}</div></div>`;}
+function setSh(k,v){sel[k]=v;const c=crewsOn(sel.date,sel.shift);if(c.length)sel.crew=c[0];render();}
+const tMeta=t=>[t.tstart&&t.tstart+' น.',t.area,(+t.n>1)&&t.n+' ฉบับ',t.ref].filter(Boolean).map(esc).join(' · ');
+const tTitle=t=>{const p=proc(t.procId);return esc(t.title||(p&&p.t))+(p?` <span class="sub" style="font-weight:400">${esc(p.no)}</span>`:'');};
+function taskCard(t,right,extra){return`<div class="card task"><div class="g"><div class="t1">${tTitle(t)}</div><div class="m">${tMeta(t)}</div><div class="m">${t.people.map(i=>esc(eName(i))).join(', ')||'ยังไม่ระบุผู้ปฏิบัติงาน'}</div><div class="row" style="margin-top:7px;gap:6px">${bTag(t)}${t.carry?tg('ส่งต่อกะถัดไป','t'):''}${t.late?tg('Senior เพิ่มภายหลัง','warn'):''}${t.jobId&&!t.carry?tg('รับช่วงต่อ','t'):''}</div>${extra||''}</div><div class="row">${right||''}</div></div>`;}
+function vTech(){const sk=curShift(),sh=S.shifts[sk],L=Object.values(S.tasks).filter(t=>t.sk===sk).sort((a,b)=>a.at.localeCompare(b.at)),open=!sh||sh.st==='open';
+ const cal=S.master.cal[sel.date],off=cal&&cal[sel.crew]!==sel.shift;
+ const L14=Object.values(S.tasks).filter(t=>t.crew===sel.crew&&t.procId&&t.sk!==sk),fq={};L14.forEach(t=>{(fq[t.procId]=fq[t.procId]||{n:0,t}).n++;if(t.at>fq[t.procId].t.at)fq[t.procId].t=t;});
+ const freq=Object.values(fq).filter(x=>!L.some(t=>t.procId===x.t.procId)&&proc(x.t.procId)).sort((a,b)=>b.n-a.n).slice(0,6);
+ const done=new Set(Object.values(S.tasks).filter(t=>t.jobId).map(t=>t.jobId+'|'+t.sk));
+ const inh=open?Object.values(S.tasks).filter(t=>t.carry&&t.jobId&&t.sk!==sk&&t.date>=addD(sel.date,-2)&&(t.date<sel.date||(t.date===sel.date&&t.shift==='day'&&sel.shift==='night'))&&!Object.values(S.tasks).some(z=>z.jobId===t.jobId&&z.id!==t.id&&z.at>t.at)):[];
+ return`<h1>บันทึกงานประจำกะ</h1>${shiftPick()}
+ ${off?`<div class="note warn">ตามปฏิทินกะ Crew ${sel.crew} ไม่ได้ขึ้น${shT(sel.shift)}วันที่ ${thD(sel.date)} ตรวจดูอีกครั้งก่อนบันทึก</div>`:''}
+ ${sh&&sh.back&&open?`<div class="note warn"><b>Senior ส่งกลับให้แก้ไข:</b> ${esc(sh.back)}</div>`:''}
+ ${!open?`<div class="note ok">${sh.none?'รายงานแล้วว่ากะนี้ไม่มีงานที่ต้องใช้ Procedure':'ส่งรายงานแล้ว '+L.length+' งาน'} · ${esc(sh.subBy)} ${hm(sh.subAt)} น. หากต้องแก้ไข แจ้ง Senior ให้ส่งกลับ</div>`:''}
+ ${inh.length?`<h2>งานที่กะก่อนส่งต่อมา</h2><div class="list">${inh.map(t=>taskCard(t,`<button class="btn s" onclick="taskForm({from:'${t.id}'})">รับช่วงต่อ</button>`)).join('')}</div>`:''}
+ <div class="row" style="margin-top:20px"><h2 style="margin:0">งานในกะนี้ ${L.length?'('+L.length+')':''}</h2><span class="sp"></span>${open?'<button class="btn" onclick="taskForm({})">เพิ่มงาน</button>':''}</div>
+ ${open&&freq.length?`<p class="sub" style="margin:12px 0 7px">งานที่ Crew ${sel.crew} ทำบ่อย กดเพื่อกรอกต่อ</p><div class="chips">${freq.map(x=>`<button class="chip" onclick="taskForm({like:'${x.t.id}'})">${esc(proc(x.t.procId).t.slice(0,46))}</button>`).join('')}</div>`:''}
+ <div class="list" style="margin-top:14px">${L.map(t=>taskCard(t,open?`<button class="btn o s" onclick="taskForm({id:'${t.id}'})">แก้ไข</button>`:(t.chk?tg(seniorOk(t)?'ถูกต้อง':'มีข้อแก้ไข',seniorOk(t)?'ok':'bad'):''))).join('')||'<div class="card empty">ยังไม่มีงาน กด “เพิ่มงาน” เมื่อเริ่มหรือจบงานแต่ละครั้ง</div>'}</div>
+ ${open?`<div class="bar"><div><span class="sub">${thD(sel.date)} · ${shT(sel.shift)} · Crew ${sel.crew}</span><span class="sp"></span>${L.length?`<button class="btn" onclick="submitSh()">ส่งรายงานกะ (${L.length} งาน)</button>`:'<button class="btn o" onclick="submitSh(1)">กะนี้ไม่มีงาน</button>'}</div></div>`:''}`;}
+function submitSh(none){const sk=curShift(),L=Object.values(S.tasks).filter(t=>t.sk===sk),bad=L.filter(t=>!t.people.length&&t.basis!=='hold');
+ if(bad.length)return toast('ยังไม่ระบุผู้ปฏิบัติงาน '+bad.length+' งาน',1);const r=calc(L);
+ sheet(`<h1>${none?'ยืนยันว่ากะนี้ไม่มีงาน':'ส่งรายงานกะ'}</h1><p class="sub">${thD(sel.date)} · ${shT(sel.shift)} · Crew ${sel.crew}</p>${none?'<div class="note">รายงานนี้จะบันทึกว่าไม่มีงานที่ต้องใช้ Procedure ทั้งกะ</div>':`<div class="note">ทั้งหมด ${L.length} งาน · เอกสารที่ต้องส่งคืน ${r.n-r.nodoc} ฉบับ${r.nodoc?' · ทำโดยไม่มีเอกสาร '+r.nodoc:''}${r.hold?' · พักงาน '+r.hold:''}</div><p class="sub">นำเอกสารตัวจริงส่ง Senior Technician ให้ครบ หลังส่งแล้วจะแก้ไขเองไม่ได้</p>`}
+ <div class="sf"><button class="btn o" onclick="closeS()">กลับไปตรวจ</button><button class="btn" onclick="doSubmit(${none?1:0})">ยืนยันส่ง</button></div>`);}
+async function doSubmit(none){const sk=curShift();closeS();await put([['shifts',sk,{id:sk,date:sel.date,shift:sel.shift,crew:sel.crew,st:'submitted',none:!!none,subBy:U.name,subById:U.uid,subAt:now()}],lg('ส่งรายงานกะ',sk)],'ส่งรายงานแล้ว');}
+
+/* ---------- แบบฟอร์มงาน ---------- */
+let F=null;
+function taskForm(o){const sk=o.sk||curShift(),[date,shift,crew]=sk.split('_');let b=null;
+ if(o.id)b=clean(S.tasks[o.id]);
+ else{b={id:uid(),sk,date,shift,crew,procId:'',title:'',basis:'',ref:'',why:'',area:'',people:[],n:1,tstart:'',note:'',carry:false,late:!!o.late,at:now(),by:U.name,byId:U.uid};
+  if(U.empId&&U.role==='tech')b.people=[U.empId];
+  const s=S.tasks[o.like||o.from];if(s){const p=proc(s.procId);Object.assign(b,{procId:s.procId,title:s.title,basis:p?(pBasis(p)==='none'?'':pBasis(p)):s.basis,area:s.area,n:s.n,ref:o.from?s.ref:''});if(o.from)b.jobId=s.jobId;}}
+ F=b;F._new=!o.id;F._np=!b.procId&&!!b.basis;drawF();}
+function drawF(){const p=proc(F.procId),needAlt=(p&&pBasis(p)==='none')||F._np;
+ const crewE=S.master.emp.filter(e=>e.crew===F.crew),oth=F.people.filter(i=>!crewE.some(e=>e.id===i));
+ sheet(`<div class="row"><h1>${F._new?(F.late?'เพิ่มงานที่ตกหล่น':'เพิ่มงาน'):'แก้ไขงาน'}</h1><span class="sp"></span><span class="sub">Crew ${F.crew} · ${shT(F.shift)}</span></div>
+ <label class="f" for="fq">งานนี้ใช้ Procedure อะไร</label>
+ ${p?`<div class="card" style="padding:12px 14px"><div class="row"><div style="flex:1;min-width:190px"><b>${esc(p.t)}</b><div class="sub">${esc(p.no)}${p.ref?' · '+esc(p.ref):''}${p.te&&p.te!==p.t?' · '+esc(p.te):''}</div></div>${tg(BASIS[pBasis(p)].t==='ทำโดยไม่มีเอกสาร'?'อยู่ในทะเบียน แต่ยังไม่มีเอกสาร':BASIS[pBasis(p)].t,BASIS[pBasis(p)].c)}<button class="btn o s" onclick="F.procId='';F.basis='';F.title='';F._np=false;drawF()">เปลี่ยน</button></div></div>`
+ :F._np?`<input type="text" id="ft" value="${esc(F.title)}" placeholder="ชื่องานที่ทำ เช่น Flush line Scrubber" oninput="F.title=this.value"><button class="lnk" onclick="keep();F._np=false;F.basis='';drawF()">กลับไปค้นหา Procedure</button>`
+ :`<input type="search" id="fq" placeholder="พิมพ์ชื่องาน รหัสใหม่ หรือรหัสเก่า" oninput="find(this.value)" autocomplete="off"><div id="fr"></div><button class="btn o" style="margin-top:10px;width:100%" onclick="F.title=$('#fq').value;F._np=true;drawF()">งานนี้ไม่มี Procedure</button>`}
+ ${needAlt?`<label class="f">ไม่มี Procedure แล้วดำเนินการอย่างไร</label>${[['temporary','ทำ Short Procedure','เขียนขั้นตอนสั้นและใช้งานจริงที่หน้างาน'],['swp','เปิด SWP','ใช้ใบอนุญาตทำงานควบคุมงานนี้'],['hold','พักงานไว้ รอเอกสาร','ยังไม่ได้ลงมือทำ ไม่นับเข้าคะแนน'],['none','ทำไปแล้วโดยไม่มีเอกสาร','บันทึกตามจริง เพื่อจัดทำ Procedure ให้งานนี้']].map(x=>`<button class="opt ${F.basis===x[0]?'on':''}" aria-pressed="${F.basis===x[0]}" onclick="keep();F.basis='${x[0]}';drawF()"><b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}
+ ${F.basis==='swp'||F.basis==='temporary'?`<label class="f" for="frf">${F.basis==='swp'?'เลขที่ SWP':'เลขที่ / ชื่อ Short Procedure'}</label><input type="text" id="frf" value="${esc(F.ref)}">`:''}
+ ${F.basis==='none'||F.basis==='hold'?`<label class="f" for="fw">เหตุผล / สิ่งที่ต้องการ</label><input type="text" id="fw" value="${esc(F.why)}">`:''}`:''}
+ <label class="f">พื้นที่</label><div class="chips">${cfg().areas.map(a=>`<button class="chip ${F.area===a.k?'on':''}" aria-pressed="${F.area===a.k}" onclick="keep();F.area='${esc(a.k)}';drawF()">${esc(a.k)}</button>`).join('')}</div>
+ <label class="f">ผู้ปฏิบัติงาน <small>ทุกคนที่ลงชื่อบนเอกสาร</small></label><div class="chips">${crewE.map(e=>pChip(e.id)).join('')}${oth.map(pChip).join('')}</div>
+ <input type="search" id="fp" style="margin-top:10px" placeholder="เพิ่มคนจาก Crew อื่น / OT" oninput="findP(this.value)" autocomplete="off"><div id="fpr"></div>
+ <div class="row" style="align-items:flex-end;gap:16px"><div><label class="f" for="fn">จำนวนเอกสาร (ฉบับ)</label><input type="number" id="fn" min="1" max="50" value="${F.n}" style="width:130px"></div><div><label class="f" for="fs">เวลาเริ่ม</label><input type="time" id="fs" value="${esc(F.tstart)}" style="width:150px"></div></div>
+ <label class="ck" style="margin-top:14px"><input type="checkbox" id="fc" ${F.carry?'checked':''}><span>งานยังไม่จบ ส่งต่อให้กะถัดไป<br><span class="sub">จะนับคะแนนในกะที่ปิดงาน</span></span></label>
+ <label class="f" for="fno">หมายเหตุ <small>ถ้ามี</small></label><input type="text" id="fno" value="${esc(F.note)}">
+ <div class="sf">${F._new?'':`<button class="btn badc" onclick="delT()">ลบงาน</button><span class="sp"></span>`}<button class="btn o" onclick="closeS()">ยกเลิก</button><button class="btn" onclick="saveT()">บันทึกงาน</button></div>`);
+ $('#sheet').scrollTop=F._y||0;}
+const pChip=i=>`<button class="chip ${F.people.includes(i)?'on':''}" aria-pressed="${F.people.includes(i)}" onclick="togP('${i}')">${esc(eName(i))}</button>`;
+function keep(){const g=(i,k)=>{const e=$('#'+i);if(e)F[k]=e.value.trim();};g('ft','title');g('frf','ref');g('fw','why');g('fs','tstart');g('fno','note');if($('#fn'))F.n=Math.min(50,Math.max(1,+$('#fn').value||1));if($('#fc'))F.carry=$('#fc').checked;F._y=$('#sheet').scrollTop;}
+function togP(i){keep();F.people=F.people.includes(i)?F.people.filter(x=>x!==i):[...F.people,i];drawF();}
+function find(q){const w=norm(q).split(/\s+/).filter(Boolean);if(!w.length){$('#fr').innerHTML='';return;}
+ const L=S.master.proc.filter(p=>{const h=norm([p.no,p.ref,p.t,p.te].join(' '));return w.every(x=>h.includes(x));}).sort((a,b)=>(b.d==='Production')-(a.d==='Production')).slice(0,8);
+ $('#fr').innerHTML=L.length?`<div class="res">${L.map(p=>`<button onclick="pickPr('${p.id}')"><b>${esc(p.t)}</b><br><span class="sub">${esc(p.no)}${p.ref?' · '+esc(p.ref):''} · ${BASIS[pBasis(p)].t}</span></button>`).join('')}</div>`:'<p class="sub" style="padding:8px 2px">ไม่พบในทะเบียน ลองคำอื่น หรือเลือก “งานนี้ไม่มี Procedure”</p>';}
+function pickPr(id){keep();const p=proc(id),b=pBasis(p);F.procId=id;F.title=p.t;F.basis=b==='none'?'':b;F._np=false;drawF();}
+function findP(q){q=norm(q);$('#fpr').innerHTML=q.length<2?'':`<div class="res">${S.master.emp.filter(e=>!F.people.includes(e.id)&&norm(e.code+' '+e.name+' '+e.nick).includes(q)).slice(0,6).map(e=>`<button onclick="togP('${e.id}')">${esc(eName(e.id))} <span class="sub">${esc(e.code)}${e.crew?' · Crew '+e.crew:''}</span></button>`).join('')}</div>`;}
+async function saveT(){keep();
+ if(!F.title)return toast('ระบุ Procedure หรือชื่องาน',1);if(!F.basis)return toast('เลือกว่างานที่ไม่มี Procedure ดำเนินการอย่างไร',1);
+ if(F.basis==='swp'&&!F.ref)return toast('ระบุเลขที่ SWP',1);if(!F.area)return toast('เลือกพื้นที่',1);if(!F.people.length&&F.basis!=='hold')return toast('เลือกผู้ปฏิบัติงานอย่างน้อย 1 คน',1);
+ const t=clean(F);delete t._new;delete t._np;delete t._y;if(t.carry&&!t.jobId)t.jobId='job'+t.id;
+ const w=[['tasks',t.id,t]];if(!S.shifts[t.sk])w.unshift(['shifts',t.sk,{id:t.sk,date:t.date,shift:t.shift,crew:t.crew,st:'open'}]);if(t.late)w.push(lg('Senior เพิ่มงานที่ตกหล่น',t.sk,t.title));
+ if(await put(w,'บันทึกงานแล้ว'))closeS();}
+async function delT(){if(!confirm('ลบงาน “'+F.title+'” ?'))return;const t=F;if(await put([['tasks',t.id,null],lg('ลบงาน',t.sk,t.title)],'ลบแล้ว'))closeS();}
+
+/* ================= 2) Senior ตรวจ ================= */
+let D=null;
+function vSenior(){
+ if(sel.rev&&S.shifts[sel.rev])return revShift(S.shifts[sel.rev]);
+ const L=Object.values(S.shifts).filter(s=>s.st!=='open').sort((a,b)=>(b.date+b.shift).localeCompare(a.date+a.shift)),w=L.filter(s=>s.st==='submitted'),d=L.filter(s=>s.st==='checked').slice(0,12);
+ const mis=[0,-1,-2].flatMap(i=>expected(addD(DAY1(),i)).filter(x=>(!x.s||x.s.st==='open')&&!(addD(DAY1(),i)===DAY1()&&x.shift===shiftNow().shift)&&shiftStarted(addD(DAY1(),i),x.shift)).map(x=>({...x,date:addD(DAY1(),i)})));
+ const row=s=>{const T=Object.values(S.tasks).filter(t=>t.sk===s.id),r=calc(T);return`<div class="card task"><div class="g"><div class="t1">${thD(s.date)} · ${shT(s.shift)} · Crew ${s.crew}</div><div class="m">${s.none?'รายงานว่าไม่มีงาน':T.length+' งาน'} · ส่งโดย ${esc(s.subBy)}${s.st==='checked'&&r.score!=null?' · คะแนน '+r.score+'%':''}</div></div><div class="row">${stTag(s)}<button class="btn ${s.st==='submitted'?'':'o'} s" onclick="sel.rev='${s.id}';scrollTo(0,0);render()">${s.st==='submitted'?'ตรวจ':'เปิดดู'}</button></div></div>`;};
+ return`<h1>ตรวจ Procedure ที่ใช้งานแล้ว</h1>${mis.length?`<div class="note bad"><b>ยังไม่ได้รับรายงาน:</b> ${mis.map(x=>`${thD(x.date)} ${shT(x.shift)}${x.crew!=='?'?' Crew '+x.crew:''}`).join(' · ')}</div>`:''}
+ <h2>รอตรวจ ${w.length?'('+w.length+')':''}</h2><div class="list">${w.map(row).join('')||'<div class="card empty">ไม่มีรายงานรอตรวจ</div>'}</div><h2>ตรวจแล้ว</h2><div class="list">${d.map(row).join('')||'<div class="card empty">ยังไม่มี</div>'}</div>`;}
+function revShift(s){const L=Object.values(S.tasks).filter(t=>t.sk===s.id).sort((a,b)=>a.at.localeCompare(b.at)),N=L.filter(needDoc),dn=N.filter(t=>t.chk).length,act=s.st==='submitted'&&['senior','admin'].includes(U.role),r=calc(L);
+ return`<button class="lnk" onclick="sel.rev='';render()">กลับไปรายการกะ</button><div class="row"><h1>${thD(s.date)} · ${shT(s.shift)} · Crew ${s.crew}</h1>${stTag(s)}</div>
+ <p class="sub">ส่งโดย ${esc(s.subBy)} ${hm(s.subAt)} น.${s.chkBy?' · ตรวจโดย '+esc(s.chkBy):''}</p>
+ ${s.st==='checked'?`<div class="note ok"><b>คะแนนกะนี้ ${r.score==null?'—':r.score+'%'}</b> · ถูกต้อง ${r.ok} จาก ${r.n} ฉบับ · ไม่ถูกต้อง ${r.bad} · ไม่ส่งคืน ${r.miss} · ไม่มีเอกสาร ${r.nodoc}</div>`:''}
+ ${act?'<p class="sub" style="margin-top:10px">เทียบกับเอกสารตัวจริงทีละงาน หากพบเอกสารที่ไม่มีในรายการ ให้เพิ่มเป็นงานที่ตกหล่น</p>':''}
+ <div class="list" style="margin-top:14px">${L.map(t=>{const x=t.chk;let right='',ex='';
+  if(!counts(t)||t.basis==='none')right=t.basis==='none'?tg('นับเป็นไม่ผ่าน','bad'):tg('ไม่นับคะแนน');
+  else if(act)right=`<button class="btn okc s ${x&&seniorOk(t)?'on':''}" onclick="okT('${t.id}')">ถูกต้อง${+t.n>1?'ทั้ง '+t.n+' ฉบับ':''}</button><button class="btn badc s ${x&&!seniorOk(t)?'on':''}" onclick="docs('${t.id}','chk')">มีปัญหา</button>`;
+  else right=x?tg(seniorOk(t)?'ถูกต้อง':'มีข้อแก้ไข',seniorOk(t)?'ok':'bad'):'';
+  if(x&&!seniorOk(t))ex=docSum(x.docs);if(x&&x.self)ex+=`<div class="m">ผู้ตรวจเป็นผู้ปฏิบัติงานเอง — ส่งให้ Production Manager ตรวจซ้ำอัตโนมัติ</div>`;return taskCard(t,right,ex);}).join('')||'<div class="card empty">กะนี้รายงานว่าไม่มีงาน</div>'}</div>
+ ${act?`<div class="bar"><div><span class="sub">ตรวจแล้ว ${dn} จาก ${N.length}</span><button class="btn o s" onclick="taskForm({sk:'${s.id}',late:1})">เพิ่มงานที่ตกหล่น</button><button class="btn o s" onclick="sendBack('${s.id}')">ส่งกลับให้แก้</button><span class="sp"></span><button class="btn" ${dn<N.length?'disabled':''} onclick="closeShift('${s.id}')">ปิดการตรวจกะนี้</button></div></div>`
+ :s.st==='checked'&&['manager','admin'].includes(U.role)?`<p style="margin-top:16px"><button class="btn o s" onclick="reopen('${s.id}')">เปิดกะนี้ให้ตรวจใหม่</button></p>`:''}`;}
+const docSum=ds=>`<div class="m" style="color:var(--bad)">${ds.map((d,i)=>d.s==='ok'?'':`${ds.length>1?'ฉบับ '+(i+1)+': ':''}${d.s==='miss'?'ไม่ส่งคืน':(d.f||[]).map(k=>QC7.find(q=>q.k===k).th).concat(d.x?['ลงบันทึกแต่ไม่ได้ทำจริง']:[]).join(', ')}${d.c?' — '+esc(d.c):''}`).filter(Boolean).join('<br>')}</div>`;
+const selfChk=t=>!!U.empId&&t.people.includes(U.empId);
+async function okT(id){const t=clean(S.tasks[id]);t.chk={by:U.name,byId:U.empId||'',at:now(),self:selfChk(t),docs:Array.from({length:+t.n||1},()=>({s:'ok',u:t.people,f:[]}))};await put([['tasks',id,t]]);}
+/* แก้ผลรายฉบับ — ใช้ทั้ง Senior (chk) และ Production Manager (vf) */
+function docs(id,mode){const t=S.tasks[id];D={id,mode,note:'',docs:clean(docsOf(t)).length?clean(docsOf(t)):Array.from({length:+t.n||1},()=>({s:'bad',u:[...t.people],f:[]}))};
+ /* งานฉบับเดียว: กดปุ่มนี้แปลว่าผลต่างจากเดิม จึงตั้งต้นเป็นค่าตรงข้ามให้ */
+ if(D.docs.length===1&&t.chk)D.docs[0].s=D.docs[0].s==='ok'?'bad':(mode==='vf'?'ok':D.docs[0].s);drawD();}
+function drawD(){const t=S.tasks[D.id];sheet(`<h1>${tTitle(t)}</h1><p class="sub">${D.mode==='chk'?'ผลตรวจรายฉบับ':'ผลที่ถูกต้องตาม Production Manager'}</p>${D.docs.map((d,i)=>`<div class="card" style="margin-top:14px">${D.docs.length>1?`<b>ฉบับที่ ${i+1}</b>`:''}<div class="chips" style="margin-top:6px">${[['ok','ถูกต้อง'],['bad','ไม่ถูกต้อง'],['miss','ไม่ส่งคืน']].map(x=>`<button class="chip ${d.s===x[0]?'on':''}" aria-pressed="${d.s===x[0]}" onclick="keepD();D.docs[${i}].s='${x[0]}';drawD()">${x[1]}</button>`).join('')}</div>
+ ${d.s==='bad'?`<div style="margin-top:10px"><b>ไม่ผ่านข้อใด</b>${QC7.map(q=>`<label class="ck"><input type="checkbox" data-i="${i}" data-k="${q.k}" ${d.f.includes(q.k)?'checked':''}><span>${q.th}</span></label>`).join('')}<label class="ck"><input type="checkbox" data-i="${i}" data-k="x" ${d.x?'checked':''}><span>ลงบันทึกแต่ไม่ได้ทำจริง</span></label></div><p class="sub">ส่งต่อกะโดยขีดเส้นและลงชื่อย่อครบทั้งสองฝ่าย ถือว่าถูกต้อง</p>`:''}
+ ${D.docs.length>1?`<div style="margin-top:10px"><b>ผู้ใช้ฉบับนี้</b><div class="chips" style="margin-top:6px">${t.people.map(p=>`<button class="chip ${d.u.includes(p)?'on':''}" onclick="keepD();togU(${i},'${p}')">${esc(eName(p))}</button>`).join('')}</div></div>`:''}
+ ${d.s!=='ok'?`<label class="f" for="dc${i}">คำแนะนำถึงผู้ปฏิบัติงาน</label><input type="text" id="dc${i}" value="${esc(d.c)}">`:''}</div>`).join('')}
+ ${D.mode==='vf'?`<label class="f" for="dn">เหตุผลที่ไม่เห็นด้วยกับผลของ Senior</label><input type="text" id="dn" value="${esc(D.note)}">`:''}
+ <div class="sf"><button class="btn o" onclick="closeS()">ยกเลิก</button><button class="btn" onclick="saveD()">บันทึกผล</button></div>`);$('#sheet').scrollTop=D._y||0;}
+function togU(i,p){const u=D.docs[i].u;D.docs[i].u=u.includes(p)?u.filter(x=>x!==p):[...u,p];drawD();}
+function keepD(){D._y=$('#sheet').scrollTop;D.docs.forEach((d,i)=>{if(d.s==='bad'){d.f=[...document.querySelectorAll(`#sheet input[data-i="${i}"]:checked`)].map(e=>e.dataset.k).filter(k=>k!=='x');const x=$(`#sheet input[data-i="${i}"][data-k="x"]`);d.x=!!(x&&x.checked);}const c=$('#dc'+i);if(c)d.c=c.value.trim();});if($('#dn'))D.note=$('#dn').value.trim();}
+async function saveD(){keepD();for(const d of D.docs){if(d.s==='bad'&&!d.f.length&&!d.x)return toast('เลือกข้อที่ไม่ผ่านอย่างน้อย 1 ข้อ',1);if(!d.u.length)return toast('ระบุผู้ใช้ให้ครบทุกฉบับ',1);if(d.s!=='bad'){d.f=[];d.x=false;}if(d.s==='ok')d.c='';}
+ const t=clean(S.tasks[D.id]);if(D.mode==='chk')t.chk={by:U.name,byId:U.empId||'',at:now(),self:selfChk(t),docs:D.docs};
+ else{if(!D.note)return toast('ระบุเหตุผลที่ไม่เห็นด้วย',1);t.vf={r:'disagree',by:U.name,byId:U.empId||'',at:now(),note:D.note,docs:D.docs};}
+ if(await put([['tasks',t.id,t],...(D.mode==='vf'?[lg('Manager แก้ผลตรวจ',t.sk,t.title+' — '+D.note)]:[])],'บันทึกผลแล้ว'))closeS();}
+async function closeShift(id){const s=clean(S.shifts[id]);s.st='checked';s.chkBy=U.name;s.chkById=U.empId||'';s.chkAt=now();if(await put([['shifts',id,s],lg('ปิดการตรวจกะ',id)],'ปิดการตรวจแล้ว'))scrollTo(0,0);}
+async function sendBack(id){const n=prompt('ต้องการให้แก้ไขเรื่องใด\n(ผลที่ตรวจไว้ในกะนี้จะต้องตรวจใหม่หลังส่งกลับมา)');if(!n)return;const s=clean(S.shifts[id]);s.st='open';s.back=n;sel.rev='';await put([...Object.values(S.tasks).filter(t=>t.sk===id&&t.chk).map(t=>{const c=clean(t);delete c.chk;return['tasks',t.id,c];}),['shifts',id,s],lg('ส่งกลับให้แก้',id,n)],'ส่งกลับแล้ว');}
+async function reopen(id){const n=prompt('เหตุผลที่เปิดตรวจใหม่');if(!n)return;const s=clean(S.shifts[id]);s.st='submitted';const w=[['shifts',id,s],lg('เปิดกะให้ตรวจใหม่',id,n)];Object.values(S.tasks).filter(t=>t.sk===id&&t.vf).forEach(t=>{const c=clean(t);delete c.vf;w.push(['tasks',t.id,c]);});
+ Object.values(S.verify).filter(v=>v.date===s.date&&v.st==='signed').forEach(v=>w.push(['verify',v.id,{...v,st:'open',by:'',at:''}]));await put(w,'เปิดให้ตรวจใหม่แล้ว ต้องลงชื่อรับรองวันนั้นอีกครั้ง');}
+
+/* ================= 3) Production Manager ================= */
+function vMgr(){if(!mgr.date)mgr.date=addD(DAY1(),-1);if(U.line)mgr.line=U.line;else if(!mgr.line)mgr.line='LA';const d=mgr.date,l=mgr.line,id=d+'_'+l,v=S.verify[id],ex=expected(d),L=tasksOf(d,d,l),pool=L.filter(t=>needDoc(t)&&checkedShift(t)),smp=pool.filter(t=>t.smp),dn=smp.filter(t=>t.vf).length,r=calc(L.filter(checkedShift)),signed=v&&v.st==='signed',ready=ex.every(x=>x.s&&x.s.st==='checked');
+ return`<h1>Verify ผลการตรวจ</h1><div class="row" style="margin:14px 0"><input type="date" id="md" aria-label="วันที่" value="${d}" max="${DAY1()}" onchange="mgr.date=this.value;DB.range(this.value);render()"><div class="chips">${['LA','LP'].map(k=>`<button class="chip ${l===k?'on':''}" ${U.line&&U.line!==k?'disabled style="opacity:.4"':''} onclick="mgr.line='${k}';render()">${LINES[k]}</button>`).join('')}</div></div>
+ <div class="card"><div class="row" style="gap:8px 22px">${ex.map(x=>`<span>${shT(x.shift)}${x.crew!=='?'?' Crew '+x.crew:''} ${stTag(x.s)}</span>`).join('')}</div><p style="margin-top:10px">คะแนนส่วนนี้ <b>${r.score==null?'—':r.score+'%'}</b> <span class="sub">ถูกต้อง ${r.ok} จาก ${r.n} ฉบับ · ทำโดยไม่มีเอกสาร ${r.nodoc}</span></p></div>
+ ${signed?`<div class="note ok">รับรองแล้วโดย ${esc(v.by)} · ${thD(ymd(new Date(v.at)))} ${hm(v.at)} น.${v.note?' · '+esc(v.note):''}</div>`:!ready?'<div class="note warn">ยังมีกะที่ส่งรายงานหรือตรวจไม่ครบ สุ่มและรับรองได้เมื่อครบทุกกะ</div>':''}
+ <div class="row" style="margin-top:22px"><h2 style="margin:0">งานที่สุ่มตรวจ ${smp.length?`(${dn}/${smp.length})`:''}</h2><span class="sp"></span>${!signed&&ready&&pool.length?(v?`<button class="btn o s" onclick="addSmp()">เพิ่มงานเข้าตรวจ</button>`:`<button class="btn" onclick="sample()">สุ่มงานให้ตรวจ</button>`):''}</div>
+ <p class="sub" style="margin-top:6px">ระบบสุ่ม ${cfg().samplePct}% อย่างน้อย ${cfg().sampleMin} งาน กระจายทุก Crew และรวมงานที่ Senior ทำเอง</p>
+ <div class="list" style="margin-top:12px">${smp.map(t=>taskCard(t,signed?(t.vf?tg(t.vf.r==='agree'?'เห็นด้วย':'แก้ผลแล้ว',t.vf.r==='agree'?'ok':'warn'):''):`<button class="btn okc s ${t.vf&&t.vf.r==='agree'?'on':''}" onclick="agree('${t.id}')">เห็นด้วย</button><button class="btn badc s ${t.vf&&t.vf.r==='disagree'?'on':''}" onclick="docs('${t.id}','vf')">ไม่เห็นด้วย</button>`,
+  `<div class="m">ผลของ Senior: <b>${seniorOk(t)?'ถูกต้อง':'มีข้อแก้ไข'}</b> · ${esc(t.chk.by)} · Crew ${t.crew}${t.chk.self?' · ตรวจงานของตนเอง':''}</div>${seniorOk(t)?'':docSum(t.chk.docs)}${t.vf&&t.vf.r==='disagree'?`<div class="m"><b>Manager:</b> ${esc(t.vf.note)}</div>`:''}`)).join('')||`<div class="card empty">${pool.length?'ยังไม่ได้สุ่ม':'ไม่มีงานที่ตรวจได้ในวันนี้'}</div>`}</div>
+ ${!signed&&ready?`<div class="bar"><div><span class="sub">ตรวจซ้ำแล้ว ${dn} จาก ${smp.length}</span><span class="sp"></span><button class="btn" ${(pool.length&&!v)||dn<smp.length?'disabled':''} onclick="sign()">รับรองผลวันที่ ${thD(d)}</button></div></div>`:''}`;}
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n;};
+async function sample(){const L=tasksOf(mgr.date,mgr.date,mgr.line).filter(t=>needDoc(t)&&checkedShift(t)&&!t.smp),must=L.filter(t=>t.chk.self),rest=L.filter(t=>!t.chk.self),n=Math.min(L.length,Math.max(cfg().sampleMin,Math.ceil(L.length*cfg().samplePct/100),must.length));
+ for(let i=rest.length-1;i>0;i--){const j=rnd(i+1);[rest[i],rest[j]]=[rest[j],rest[i]];}
+ const by={};rest.forEach(t=>(by[t.crew]=by[t.crew]||[]).push(t));const mix=[];while(mix.length<rest.length)Object.values(by).forEach(a=>{if(a.length)mix.push(a.shift());});
+ const P=[...must,...mix].slice(0,n),id=mgr.date+'_'+mgr.line;
+ await put([...P.map(t=>['tasks',t.id,{...t,smp:true}]),['verify',id,{id,date:mgr.date,line:mgr.line,st:'open',pool:L.length,sample:P.map(t=>t.id),at0:now()}],lg('สุ่มงานตรวจซ้ำ',id,P.length+' จาก '+L.length)],'สุ่มแล้ว '+P.length+' งาน');}
+function addSmp(){const L=tasksOf(mgr.date,mgr.date,mgr.line).filter(t=>needDoc(t)&&checkedShift(t)&&!t.smp);sheet(`<h1>เพิ่มงานเข้าตรวจ</h1><div style="margin-top:14px">${L.map(t=>`<button class="opt" onclick="put([['tasks','${t.id}',{...S.tasks['${t.id}'],smp:true}]],'เพิ่มแล้ว');closeS()"><b>${tTitle(t)}</b><span>Crew ${t.crew} · ${esc(t.area)}</span></button>`).join('')||'<div class="empty">เลือกครบทุกงานแล้ว</div>'}</div><div class="sf"><button class="btn o" onclick="closeS()">ปิด</button></div>`);}
+const agree=id=>put([['tasks',id,{...S.tasks[id],vf:{r:'agree',by:U.name,byId:U.empId||'',at:now()}}]]);
+async function sign(){const n=prompt('หมายเหตุถึง Leadership (ไม่บังคับ)','');if(n===null)return;const id=mgr.date+'_'+mgr.line,v=S.verify[id]||{id,date:mgr.date,line:mgr.line,sample:[]};await put([['verify',id,{...v,st:'signed',by:U.name,byId:U.empId||'',at:now(),note:n}],lg('รับรองผลรายวัน',id,n)],'รับรองแล้ว');}
+
+/* ---------- ผลของฉัน ---------- */
+function vMine(){const id=U.empId;if(!id)return'<h1>ผลของฉัน</h1><div class="note">บัญชีนี้ยังไม่ผูกกับรายชื่อพนักงาน</div>';
+ const L=scored('0','9').filter(t=>t.people.includes(id)&&needDoc(t)),p=people(L).find(x=>x.id===id);const bad=L.flatMap(t=>docsOf(t).filter(d=>d.s!=='ok'&&d.u.includes(id)).map(d=>({t,d})));
+ return`<h1>ผลของฉัน</h1><p class="sub">จากกะที่ตรวจแล้ว</p>${p?`<div class="note ok">ใช้ Procedure ${p.n} ฉบับ · ถูกต้อง ${p.ok} · ต้องปรับ ${p.bad} · ไม่ส่งคืน ${p.miss}</div>`:'<div class="card empty" style="margin-top:14px">ยังไม่มีผลตรวจ</div>'}${bad.length?`<h2>สิ่งที่ควรปรับ</h2><div class="list">${bad.reverse().map(x=>`<div class="card"><b>${tTitle(x.t)}</b> <span class="sub">${thD(x.t.date)}</span>${docSum([x.d])}</div>`).join('')}</div>`:''}`;}
+
+/* ================= 4) Dashboard — กระดานเป็น SVG ล้วน จึงใช้ภาพเดียวกันทั้งบนจอ PNG และ PDF ================= */
+function period(){if(!dash.date)dash.date=addD(DAY1(),-1);const d=dash.date;if(dash.mode==='day')return{from:d,to:d,label:enD(d),name:'Daily Report'};
+ if(dash.mode==='week')return{from:addD(d,-6),to:d,label:enD(addD(d,-6))+' – '+enD(d),name:'7-Day Report'};
+ const a=d.slice(0,8)+'01',[y,m]=d.split('-').map(Number),e=ymd(new Date(y,m,0)),to=e<DAY1()?e:DAY1();return{from:a,to,label:MON[m-1]+' '+y,name:'Monthly Report'};}
+function pstat(p,line){const D=[];for(let d=p.from;d<=p.to;d=addD(d,1))D.push(d);let need=0,done=0;const miss=[];
+ D.forEach(d=>expected(d).filter(x=>shiftStarted(d,x.shift)).forEach(x=>{need++;if(x.s&&x.s.st==='checked')done++;else miss.push({d,...x});}));
+ const ls=line?[line]:['LA','LP'],V=D.flatMap(d=>ls.map(l=>S.verify[d+'_'+l]&&S.verify[d+'_'+l].st==='signed'));
+ return{need,done,miss,signed:V.filter(Boolean).length,signNeed:V.length,final:need>0&&done===need&&V.every(Boolean)};}
+const cut=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s;};
+function board(){const p=period(),l=dash.line,L=scored(p.from,p.to,l),r=calc(L),st=pstat(p,l),T=cfg().target;
+ const days=dash.mode==='month'?Math.round((new Date(p.to)-new Date(p.from))/864e5)+1:14,tr=[];for(let i=days-1;i>=0;i--){const d=addD(p.to,-i);{const q=pstat({from:d,to:d},l);tr.push({d,v:calc(scored(d,d,l)).score,part:q.done<q.need});}}
+ const len=Math.round((new Date(p.to)-new Date(p.from))/864e5)+1,pr=calc(scored(addD(p.from,-len),addD(p.from,-1),l)).score;
+ const tx=(x,y,s,t,o='')=>`<text x="${x}" y="${y}" font-size="${s}" ${o}>${esc(t)}</text>`,B='font-weight="700"',M='fill="#5F6E7B"',NV='fill="#1F3F66"';
+ let h=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Procedure usage report ${esc(p.label)}" font-family="Noto Sans Thai, Leelawadee UI, Tahoma, Arial, sans-serif" fill="#22303C"><rect width="1280" height="720" fill="#fff"/>`;
+ h+=tx(44,56,27,'Procedure Usage — '+p.name,B+' '+NV)+tx(44,84,16,p.label+'  ·  '+(l?LINES[l]:'All production')+'  ·  NatureWorks NBC Plant',M);
+ const fin=st.final;h+=`<rect x="1016" y="34" width="220" height="34" rx="17" fill="${fin?'#E6F4EC':'#FBF2DE'}"/>`+tx(1126,57,15,fin?'✓ Verified':'Preliminary',`text-anchor="middle" ${B} fill="${fin?'#155F38':'#6E4804'}"`)+tx(1236,88,13,`Shifts checked ${st.done}/${st.need}  ·  Manager sign-off ${st.signed}/${st.signNeed}`,`text-anchor="end" ${M}`);
+ h+='<line x1="44" y1="106" x2="1236" y2="106" stroke="#E3E8EC"/>';
+ /* คะแนนหลัก */
+ h+=tx(44,142,15,'Correct procedure usage',M)+tx(40,226,84,r.score==null?'—':r.score+'%',B+' '+NV);
+ if(r.score!=null){const g=Math.round((r.score-T)*10)/10;h+=st.done<st.need?tx(44,260,16,`Partial — ${st.done} of ${st.need} shifts checked`,`${B} fill="#8A5A06"`):tx(44,260,16,g>=0?`✓ Meets ${T}% target`:`▼ ${Math.abs(g)} pts below ${T}% target`,`${B} fill="${g>=0?'#1C7C4A':'#B93A32'}"`);if(pr!=null){const q=Math.round((r.score-pr)*10)/10;h+=tx(44,284,14,`${q>0?'+':''}${q} pts vs previous ${dash.mode==='day'?'day':'period'} (${pr}%)`,M);}}else h+=tx(44,260,16,'No checked shift in this period',M);
+ const need=r.n-r.nodoc,K=[['Tasks performed',r.tasks,r.hold?r.hold+' on hold':''],['Documents returned',r.ret+' / '+need,r.miss?r.miss+' not returned':'All returned'],['Used correctly',r.ok+' / '+r.ret,r.bad?r.bad+' need correction':''],['Done without a document',r.nodoc,`Short Proc. ${r.short}  ·  SWP ${r.swp}`]];
+ K.forEach((k,i)=>{const x=44+(i%2)*190,y=332+Math.floor(i/2)*92;h+=tx(x,y,14,k[0],M)+tx(x,y+34,28,k[1],B+' '+NV)+tx(x,y+55,13,r.tasks?k[2]:'',M);});
+ /* แนวโน้ม */
+ const X=470,Y=142,W=460,H=290,vs=tr.map(t=>t.v).filter(v=>v!=null),lo=vs.length?Math.max(0,Math.floor((Math.min(...vs,T)-5)/10)*10):0,xx=i=>X+38+i*(W-58)/Math.max(1,tr.length-1),yy=v=>Y+30+(100-v)/(100-lo)*(H-62);
+ h+=tx(X,Y,15,dash.mode==='month'?'Daily score this month':'Daily score, last 14 days',B+' '+NV);
+ const stp=(100-lo)<=30?10:(100-lo)<=60?20:25;for(let v=100;v>=lo;v-=stp)h+=`<line x1="${X+38}" x2="${X+W}" y1="${yy(v)}" y2="${yy(v)}" stroke="#E9EDF0"/>`+tx(X+30,yy(v)+4,12,v,`text-anchor="end" ${M}`);
+ h+=`<line x1="${X+38}" x2="${X+W}" y1="${yy(T)}" y2="${yy(T)}" stroke="#5F6E7B" stroke-dasharray="5 4"/>`+tx(X+W,Y+4,12,'- - Target '+T+'%',`text-anchor="end" ${M}`);
+ let pth='',on=false;tr.forEach((t,i)=>{if(t.v==null){on=false;return;}pth+=(on?'L':'M')+xx(i).toFixed(1)+' '+yy(t.v).toFixed(1);on=true;});if(tr.some(t=>t.part&&t.v!=null))h+=tx(X+W-128,Y+4,12,'○ Partial day',`text-anchor="end" ${M}`);h+=`<path d="${pth}" fill="none" stroke="#00958A" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const li=tr.map(t=>t.v!=null).lastIndexOf(true);tr.forEach((t,i)=>{if(t.v!=null)h+=`<g><title>${enD(t.d)}: ${t.v}%${t.part?' (partial)':''}</title><circle cx="${xx(i)}" cy="${yy(t.v)}" r="13" fill="transparent"/><circle cx="${xx(i)}" cy="${yy(t.v)}" r="${i===li?6:4}" fill="${t.part?'#fff':'#00958A'}" stroke="${t.part?'#00958A':'#fff'}" stroke-width="2"/></g>`;if(i%Math.ceil(tr.length/7)===0)h+=tx(xx(i),Y+H-4,12,+t.d.slice(8)+' '+MON[+t.d.slice(5,7)-1],`text-anchor="middle" ${M}`);});
+ /* ตามส่วนงานและ Crew */
+ const RX=978,bars=[...(l?[]:['LA','LP'].map(k=>[k==='LA'?'Lactic Acid':'Lactide & Polymer',calc(L.filter(t=>tline(t)===k))])),...['A','B','C','D'].map(c=>['Crew '+c,calc(L.filter(t=>t.crew===c))])].filter(b=>b[1].n);
+ h+=tx(RX,142,15,'Score by area and crew',B+' '+NV);const bh=Math.min(44,264/Math.max(1,bars.length));
+ bars.forEach((b,i)=>{const y=162+i*bh,s=b[1].score;h+=`<g><title>${esc(b[0])}: ${b[1].ok} of ${b[1].n} documents correct</title>`+tx(RX,y+13,13,b[0])+tx(1236,y+13,13,s+'%',`text-anchor="end" ${B}`)+`<rect x="${RX}" y="${y+19}" width="258" height="9" rx="4" fill="#EDF1F4"/><rect x="${RX}" y="${y+19}" width="${Math.max(2,258*s/100)}" height="9" rx="4" fill="#00958A"/></g>`;});
+ h+='<line x1="44" y1="512" x2="1236" y2="512" stroke="#E3E8EC"/>';
+ /* แถวล่าง */
+ const fs=Object.entries(r.fail).sort((a,b)=>b[1]-a[1]).slice(0,4),fm=fs.length?fs[0][1]:1;h+=tx(44,544,15,'Why documents were not correct',B+' '+NV);
+ fs.forEach((f,i)=>{const y=572+i*28;h+=tx(44,y,13.5,f[0]==='x'?'Recorded but not performed':QC7.find(q=>q.k===f[0]).en)+`<rect x="286" y="${y-11}" width="${Math.max(4,96*f[1]/fm)}" height="12" rx="4" fill="#00958A"/>`+tx(294+Math.max(4,96*f[1]/fm),y,13.5,f[1],B);});if(!fs.length)h+=tx(44,572,14,r.tasks?'No incorrect documents found':'—',M);
+ const gp=gaps(L);h+=tx(470,544,15,'Tasks that need a procedure',B+' '+NV);gp.slice(0,4).forEach((g,i)=>h+=tx(470,572+i*28,13.5,cut(g.en,44))+tx(930,572+i*28,13,g.n+'×  '+g.how,`text-anchor="end" ${M}`));if(!gp.length)h+=tx(470,572,14,r.tasks?'None in this period':'—',M);
+ h+=tx(RX,544,15,'Manager verification',B+' '+NV)+tx(RX,572,13.5,r.smp?`${r.vf} of ${r.smp} sampled tasks re-checked`:'No sample yet')+(r.vf?tx(RX,600,13.5,`${r.agree} agreed with Senior  ·  ${r.vf-r.agree} corrected`):'');
+ const ms=st.miss.filter(x=>x.s==null||x.s.st==='open').length,wt=st.miss.length-ms;h+=tx(RX,628,13.5,st.miss.length?`▲ ${ms} not submitted  ·  ${wt} waiting for check`:'✓ All shifts reported and checked',st.miss.length?'fill="#8A5A06" '+B:'fill="#1C7C4A" '+B)+(r.late?tx(RX,656,13.5,`${r.late} task(s) added late by Senior`):'');
+ h+=tx(44,702,12,`Score = correct documents ÷ required documents, from shifts checked by the Senior Technician.${DB.demo&&!S.master.real?'  SAMPLE DATA — not real results.':''}`,M)+tx(1236,702,12,'Generated '+enD(ymd(new Date()))+' '+hm(now()),`text-anchor="end" ${M}`);
+ return h+'</svg>';}
+function gaps(L){const m={};L.filter(t=>['none','temporary','swp','hold'].includes(t.basis)).forEach(t=>{const k=norm(t.title);const g=m[k]=m[k]||{t:t.title,en:tEn(t),n:0,b:{},last:''};g.n++;g.b[t.basis]=1;if(t.date>g.last)g.last=t.date;});
+ return Object.values(m).map(g=>({...g,how:Object.keys(g.b).map(b=>BASIS[b].en).join(', ')})).sort((a,b)=>b.n-a.n);}
+function vDash(){const p=period(),st=pstat(p,dash.line),L=scored(p.from,p.to,dash.line),see=['senior','manager','admin'].includes(U.role),P=see?people(L):[],G=gaps(tasksOf(p.from,p.to,dash.line));
+ return`<div class="row noshow" style="margin-bottom:14px"><h1>Dashboard</h1><span class="sp"></span><div class="chips">${[['day','วัน'],['week','7 วัน'],['month','เดือน']].map(x=>`<button class="chip ${dash.mode===x[0]?'on':''}" onclick="setDash('mode','${x[0]}')">${x[1]}</button>`).join('')}</div>
+ <input type="date" id="dd" aria-label="วันที่" value="${dash.date}" max="${DAY1()}" onchange="setDash('date',this.value)"><select id="dl" aria-label="ส่วนงาน" onchange="setDash('line',this.value)"><option value="">ทุกส่วนงาน</option>${['LA','LP'].map(k=>`<option value="${k}" ${dash.line===k?'selected':''}>${LINES[k]}</option>`).join('')}</select></div>
+ <div class="row noshow" style="margin-bottom:12px"><button class="btn" onclick="present()">เปิดเต็มจอ</button><button class="btn o" onclick="png()">บันทึกภาพ PNG</button><button class="btn o" onclick="print()">พิมพ์ / PDF</button><button class="btn o" onclick="xls()">Excel</button></div>
+ ${st.final?'':`<div class="note warn noshow">รายงานนี้ยังเป็น <b>Preliminary</b> · Senior ตรวจแล้ว ${st.done}/${st.need} กะ · Manager รับรอง ${st.signed}/${st.signNeed}</div>`}
+ <button class="x lnk" onclick="unpresent()">ปิด</button><div class="board" id="board">${board()}</div>
+ <div class="noshow">${see?`<h2>รายบุคคล</h2><p class="sub" style="margin-bottom:8px">ใช้สำหรับ Coaching ไม่แสดงในรายงานถึง Leadership</p>${P.length?`<div class="tw"><table><thead><tr><th>ผู้ปฏิบัติงาน</th><th class="n">ใช้</th><th class="n">ถูกต้อง</th><th class="n">ไม่ถูกต้อง</th><th class="n">ไม่ส่งคืน</th><th>เรื่องที่ควรคุย</th></tr></thead><tbody>${P.map(x=>`<tr><td>${esc(eName(x.id))}</td><td class="n">${x.n}</td><td class="n">${x.ok}</td><td class="n">${x.bad||''}</td><td class="n">${x.miss||''}</td><td>${Object.keys(x.f).map(k=>QC7.find(q=>q.k===k).th).join(', ')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="card empty">ยังไม่มีผลตรวจในช่วงนี้</div>'}`:''}
+ <h2>งานที่ต้องจัดทำ Procedure</h2>${G.length?`<div class="tw"><table><thead><tr><th>งาน</th><th class="n">ครั้ง</th><th>ทำอย่างไร</th><th>ล่าสุด</th></tr></thead><tbody>${G.map(g=>`<tr><td>${esc(g.t)}</td><td class="n">${g.n}</td><td>${g.how}</td><td>${thD(g.last)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="card empty">ไม่มีในช่วงนี้</div>'}</div>`;}
+function setDash(k,v){if(!v&&k==='date')return;dash[k]=v;const p=period(),n=Math.round((new Date(p.to)-new Date(p.from))/864e5)+1;DB.range(addD(p.from,-Math.max(14,n)));render();}
+function present(){document.body.classList.add('show');const e=document.documentElement;if(e.requestFullscreen)e.requestFullscreen().catch(()=>{});}
+function unpresent(){document.body.classList.remove('show');if(document.fullscreenElement)document.exitFullscreen();}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('show');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.contains('show')?unpresent():$('#sheet').classList.contains('on')&&!F&&!D&&closeS();});
+const fname=x=>{const p=period();return`NBC_Procedure_Usage_${dash.mode}_${p.to}${dash.line?'_'+dash.line:''}.${x}`;};
+function save(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);}
+function png(){const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=2560;c.height=1440;c.getContext('2d').drawImage(i,0,0,2560,1440);c.toBlob(b=>{save(b,fname('png'));toast('บันทึกภาพแล้ว');});};i.onerror=()=>toast('สร้างภาพไม่สำเร็จ',1);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(board().replace('<svg ','<svg width="2560" height="1440" '));}
+/* ---------- Excel (.xlsx จริง ไม่ใช้ไลบรารีภายนอก) ---------- */
+function zip(files){const en=new TextEncoder(),ps=[],cd=[];let off=0;const crc=b=>{let c=-1;for(const x of b){c^=x;for(let k=0;k<8;k++)c=c&1?(c>>>1)^0xEDB88320:c>>>1;}return(c^-1)>>>0;};
+ files.forEach(([n,s])=>{const nb=en.encode(n),d=en.encode(s),c=crc(d),H=(z,o)=>{const h=new Uint8Array((z?46:30)+nb.length),v=new DataView(h.buffer);let q=0;v.setUint32(0,z?0x02014b50:0x04034b50,true);q=4;if(z){v.setUint16(q,20,true);q+=2;}v.setUint16(q,20,true);v.setUint16(q+2,0x800,true);v.setUint16(q+8,0x2100,true);v.setUint32(q+10,c,true);v.setUint32(q+14,d.length,true);v.setUint32(q+18,d.length,true);v.setUint16(q+22,nb.length,true);if(z)v.setUint32(42,o,true);h.set(nb,z?46:30);return h;};const l=H(0);ps.push(l,d);cd.push(H(1,off));off+=l.length+d.length;});
+ const cl=cd.reduce((a,b)=>a+b.length,0),e=new Uint8Array(22),v=new DataView(e.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,cd.length,true);v.setUint16(10,cd.length,true);v.setUint32(12,cl,true);v.setUint32(16,off,true);return new Blob([...ps,...cd,e],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});}
+function xlsx(sh){const X=s=>esc(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,''),col=n=>String.fromCharCode(65+n),ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',PR='http://schemas.openxmlformats.org/package/2006/relationships',hd='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ return zip([['[Content_Types].xml',`${hd}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sh.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+ ['_rels/.rels',`${hd}<Relationships xmlns="${PR}"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+ ['xl/workbook.xml',`${hd}<workbook xmlns="${ns}" xmlns:r="${R}"><sheets>${sh.map((s,i)=>`<sheet name="${X(s.n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+ ['xl/_rels/workbook.xml.rels',`${hd}<Relationships xmlns="${PR}">${sh.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId99" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+ ['xl/styles.xml',`${hd}<styleSheet xmlns="${ns}"><fonts count="2"><font><sz val="10"/><name val="Tahoma"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Tahoma"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F497D"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf xfId="0" fontId="1" fillId="2" applyFont="1" applyFill="1"/></cellXfs></styleSheet>`],
+ ...sh.map((s,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',`${hd}<worksheet xmlns="${ns}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${s.w.map((w,k)=>`<col min="${k+1}" max="${k+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${s.r.map((r,y)=>`<row r="${y+1}">${r.map((c,x)=>typeof c==='number'?`<c r="${col(x)}${y+1}"><v>${c}</v></c>`:`<c r="${col(x)}${y+1}" t="inlineStr"${y?'':' s="1"'}><is><t xml:space="preserve">${X(c)}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`])]);}
+function xlsRows(){const p=period(),L=scored(p.from,p.to,dash.line),st=pstat(p,dash.line),D=[['Date','Status','Tasks','Required documents','Returned','Correct','Incorrect','Not returned','No document','Score %']];
+ for(let d=p.from;d<=p.to;d=addD(d,1)){const r=calc(L.filter(t=>t.date===d)),q=pstat({from:d,to:d},dash.line);D.push([d,q.final?'Verified':'Preliminary',r.tasks,r.n,r.ret,r.ok,r.bad,r.miss,r.nodoc,r.score==null?'':r.score]);}
+ const T=[['Date','Shift','Crew','Area','Task','Procedure No.','Basis','Reference','Documents','Returned','Correct','Issues','Manager check']];L.filter(counts).forEach(t=>{const r=calc([t]);T.push([t.date,t.shift==='day'?'Day':'Night',t.crew,t.area,tEn(t),(proc(t.procId)||{}).no||'',BASIS[t.basis].en,t.ref||'',r.n,r.ret,r.ok,Object.keys(r.fail).map(k=>k==='x'?'Recorded but not performed':QC7.find(q=>q.k===k).en).join('; '),t.vf?(t.vf.r==='agree'?'Agreed':'Corrected'):t.smp?'Sampled':'']);});
+ return[{n:'Daily Summary',w:[12,13,8,20,10,10,10,13,13,10],r:D},{n:'Tasks',w:[12,8,7,15,46,15,16,16,11,10,9,44,15],r:T},{n:'Procedure Gaps',w:[50,9,26,12],r:[['Task','Times','Handled by','Last seen'],...gaps(L).map(g=>[g.en,g.n,g.how,g.last])]}];}
+function xls(){save(xlsx(xlsRows()),fname('xlsx'));toast('ส่งออก Excel แล้ว');}
+
+/* ================= 5) ผู้ดูแลระบบ ================= */
+function vAdmin(){const c=cfg(),t=admTab;return`<h1>ตั้งค่าระบบ</h1><div class="chips" style="margin:14px 0 20px">${[['users','ผู้ใช้งาน'],['link','เชื่อมกับ TMS'],['rule','เกณฑ์และพื้นที่'],['log','ประวัติ']].map(x=>`<button class="chip ${t===x[0]?'on':''}" onclick="admTab='${x[0]}';${x[0]==='log'?'loadLog()':'render()'}">${x[1]}</button>`).join('')}</div>
+ ${t==='users'?`<div class="row"><p class="sub">${Object.values(S.users).filter(u=>u.active).length} บัญชีที่เปิดใช้งาน</p><span class="sp"></span><button class="btn" onclick="userF()">เพิ่มผู้ใช้</button></div><div class="tw" style="margin-top:12px"><table><thead><tr><th>รหัส</th><th>ชื่อ</th><th>หน้าที่</th><th>ส่วนงาน</th><th></th></tr></thead><tbody>${Object.entries(S.users).filter(([,u])=>!u.replaced).sort((a,b)=>a[1].role.localeCompare(b[1].role)).map(([id,u])=>`<tr style="${u.active?'':'opacity:.5'}"><td>${esc(u.code)}</td><td>${esc(u.name)}</td><td>${ROLES[u.role]}</td><td>${u.role==='manager'?(LINES[u.line||'']):''}</td><td class="row">${DB.demo?'':`<button class="btn o s" onclick="pinF('${id}')">ตั้ง PIN ใหม่</button>`}<button class="btn o s" onclick="actU('${id}')">${u.active?'ปิดบัญชี':'เปิดบัญชี'}</button></td></tr>`).join('')}</tbody></table></div>`
+ :t==='link'?`<div class="card"><h2 style="margin-top:0">1. รับทะเบียนจาก TMS</h2><p class="sub">รายชื่อพนักงาน Production, ทะเบียน Procedure และปฏิทินกะ · ส่งออกได้จากแท็บ “OD Daily” ใน TMS</p><p style="margin:10px 0">ในระบบตอนนี้: พนักงาน ${S.master.emp.length} คน · Procedure ${S.master.proc.length} ฉบับ · ปฏิทินกะถึง ${thD(Object.keys(S.master.cal||{}).sort().pop())}</p><input type="file" id="mf" accept=".json" onchange="impMaster(this)"></div>
+ <div class="card" style="margin-top:14px"><h2 style="margin-top:0">2. ส่งผลกลับเข้า TMS</h2><p class="sub">ส่งเฉพาะกะที่ Senior ปิดการตรวจแล้ว ส่งซ้ำช่วงเดิมได้ TMS จะอัปเดตรายการเดิม ไม่เพิ่มซ้ำ</p><div class="row" style="margin-top:12px"><input type="date" id="xf" aria-label="ตั้งแต่" value="${addD(DAY1(),-7)}"><span>ถึง</span><input type="date" id="xt" aria-label="ถึง" value="${addD(DAY1(),-1)}"><button class="btn" onclick="expTms()">ส่งออกไฟล์ให้ TMS</button></div></div>
+ ${DB.demo?`<p style="margin-top:16px"><button class="btn badc s" onclick="if(confirm('ล้างข้อมูลทดลองในเครื่องนี้ แล้วเริ่มใหม่?')){localStorage.removeItem(LK);location.reload()}">ล้างข้อมูลทดลอง</button></p>`:''}`
+ :t==='rule'?`<div class="card"><div class="row" style="gap:18px;align-items:flex-end">${[['dayStart','กะกลางวันเริ่ม','time'],['nightStart','กะกลางคืนเริ่ม','time'],['target','เป้าหมาย (%)','number'],['samplePct','สุ่มตรวจ (%)','number'],['sampleMin','สุ่มอย่างน้อย (งาน)','number']].map(x=>`<div><label class="f" for="c_${x[0]}">${x[1]}</label><input type="${x[2]}" step="any" id="c_${x[0]}" value="${c[x[0]]}" style="width:150px"></div>`).join('')}</div>
+ <h2>พื้นที่อยู่ในความดูแลของใคร</h2>${c.areas.map((a,i)=>`<div class="row" style="margin-bottom:8px"><span style="width:140px">${esc(a.k)}</span><select id="ca${i}" aria-label="${esc(a.k)}">${['LA','LP',''].map(k=>`<option value="${k}" ${a.line===k?'selected':''}>${LINES[k]}</option>`).join('')}</select></div>`).join('')}<p class="sub">พื้นที่ที่ยังไม่กำหนด จะแสดงให้ Production Manager เห็นทั้งสองคน</p><div class="sf"><button class="btn" onclick="saveCfg()">บันทึก</button></div></div>`
+ :`<div class="tw"><table><thead><tr><th>เวลา</th><th>ผู้ทำ</th><th>รายการ</th><th>อ้างอิง</th><th>หมายเหตุ</th></tr></thead><tbody>${S.log.map(l=>`<tr><td>${thD(ymd(new Date(l.at)))} ${hm(l.at)}</td><td>${esc(l.by)}</td><td>${esc(l.act)}</td><td>${esc(l.ref)}</td><td>${esc(l.note)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">ยังไม่มีประวัติ</td></tr>'}</tbody></table></div>`}`;}
+async function loadLog(){try{S.log=await DB.loadLog();}catch(e){toast(errT(e),1);}render();}
+async function saveCfg(){const c=clean(cfg());['dayStart','nightStart'].forEach(k=>c[k]=$('#c_'+k).value||c[k]);['target','samplePct','sampleMin'].forEach(k=>c[k]=Math.max(0,+$('#c_'+k).value||0));c.areas.forEach((a,i)=>a.line=$('#ca'+i).value);await put([['meta','cfg',c],lg('แก้เกณฑ์','ตั้งค่า')],'บันทึกแล้ว');}
+function userF(){sheet(`<h1>เพิ่มผู้ใช้</h1><label class="f" for="ue">พนักงาน</label><input type="text" id="ue" list="uel" placeholder="พิมพ์รหัสหรือชื่อ" onchange="ueP(this.value)"><datalist id="uel">${S.master.emp.map(e=>`<option value="${esc(e.code)}">${esc(eName(e.id))} — ${esc(e.pos)}</option>`).join('')}</datalist><p class="sub" id="uen">&nbsp;</p>
+ <label class="f" for="ur">หน้าที่</label><select id="ur">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><label class="f" for="ul">ส่วนงาน <small>เฉพาะ Production Manager</small></label><select id="ul"><option value="">—</option><option value="LA">Lactic Acid</option><option value="LP">Lactide & Polymer</option></select>
+ ${DB.demo?'':'<label class="f" for="up">PIN เริ่มต้น <small>ตัวเลขอย่างน้อย 6 หลัก</small></label><input type="text" id="up" inputmode="numeric" maxlength="12">'}<div class="sf"><button class="btn o" onclick="closeS()">ยกเลิก</button><button class="btn" id="ub" onclick="saveU()">สร้างบัญชี</button></div>`);}
+function ueP(v){const e=S.master.emp.find(x=>x.code===v.trim());$('#uen').textContent=e?eName(e.id)+' · '+e.pos:'ไม่พบรหัสนี้ในทะเบียน';if(e){$('#ur').value=/^senior tech/i.test(e.pos)?'senior':/production manager/i.test(e.pos)?'manager':'tech';}}
+async function saveU(){const e=S.master.emp.find(x=>x.code===$('#ue').value.trim());if(!e)return toast('เลือกพนักงานจากทะเบียน',1);const u={code:e.code.toUpperCase(),name:eName(e.id),role:$('#ur').value,line:$('#ur').value==='manager'?$('#ul').value:'',empId:e.id,active:true};
+ if(u.role==='manager'&&!u.line)return toast('เลือกส่วนงานของ Production Manager',1);if(Object.values(S.users).some(x=>x.code===u.code&&!x.replaced))return toast('มีบัญชีของรหัสนี้แล้ว',1);const pin=$('#up')?$('#up').value.trim():'';if(!DB.demo&&!/^\d{6,}$/.test(pin))return toast('PIN ต้องเป็นตัวเลขอย่างน้อย 6 หลัก',1);
+ $('#ub').disabled=true;try{await DB.createUser(u,pin);await put([lg('สร้างบัญชี',u.code,ROLES[u.role])],'สร้างบัญชีแล้ว');closeS();render();}catch(x){$('#ub').disabled=false;toast(errT(x),1);}}
+async function pinF(id){const p=prompt('PIN ใหม่ (ตัวเลขอย่างน้อย 6 หลัก)');if(!p)return;if(!/^\d{6,}$/.test(p))return toast('PIN ต้องเป็นตัวเลขอย่างน้อย 6 หลัก',1);try{await DB.resetPin({...S.users[id],uid:id},p);await put([lg('ตั้ง PIN ใหม่',S.users[id]?S.users[id].code:id)],'ตั้ง PIN ใหม่แล้ว');}catch(e){toast(errT(e),1);}}
+async function actU(id){const u=clean(S.users[id]);if(id===U.uid)return toast('ปิดบัญชีของตัวเองไม่ได้',1);delete u.uid;u.active=!u.active;await put([['users',id,u],lg(u.active?'เปิดบัญชี':'ปิดบัญชี',u.code)],'บันทึกแล้ว');}
+function impMaster(inp){const f=inp.files[0];if(!f)return;f.text().then(async s=>{let d;try{d=JSON.parse(s);}catch(e){}if(!d||d.type!=='nbc_od_master'||!Array.isArray(d.emp)||!Array.isArray(d.proc))return toast('ไฟล์ไม่ถูกต้อง ต้องเป็นไฟล์ทะเบียนที่ส่งออกจาก TMS',1);
+ const gone=S.master.emp.filter(e=>!d.emp.some(x=>x.id===e.id)).length;if(!confirm(`นำเข้าพนักงาน ${d.emp.length} คน · Procedure ${d.proc.length} ฉบับ\nรายชื่อเดิมที่ไม่อยู่ในไฟล์ใหม่ ${gone} คน จะไม่ให้เลือกอีก${DB.demo?'\n\nโหมดทดลอง: งานสมมติทั้งหมดจะถูกล้าง':''}`))return;
+ if(DB.demo){S.tasks={};S.shifts={};S.verify={};}
+ await put([['meta','master',{emp:d.emp,proc:d.proc,cal:d.cal||{},at:d.at||now(),real:true}],lg('รับทะเบียนจาก TMS','master',d.emp.length+' คน / '+d.proc.length+' ฉบับ')],'รับทะเบียนแล้ว');});}
+function tmsPack(from,to){const L=tasksOf(from,to).filter(t=>checkedShift(t)&&t.basis!=='hold'),ks=[...new Set(L.map(t=>t.sk))];
+ return{type:'nbc_od_daily_export',v:1,at:now(),from,to,demo:!!DB.demo&&!S.master.real,shifts:ks.map(k=>S.shifts[k]),tasks:L.map(t=>({...t,docs:docsOf(t),smp:!!t.smp}))};}
+function expTms(){const p=tmsPack($('#xf').value,$('#xt').value);if(!p.tasks.length)return toast('ไม่มีกะที่ตรวจแล้วในช่วงนี้',1);save(new Blob([JSON.stringify(p)],{type:'application/json'}),`NBC_OD_Daily_to_TMS_${p.from}_${p.to}.json`);toast('ส่งออก '+p.tasks.length+' งานแล้ว');}
+
+/* ================= เริ่มระบบ ================= */
+let _idle;const poke=()=>{clearTimeout(_idle);_idle=setTimeout(()=>{if(U&&!document.body.classList.contains('show')){logout();toast('ออกจากระบบอัตโนมัติ ไม่มีการใช้งาน '+IDLE_MIN+' นาที');}},IDLE_MIN*6e4);};['click','keydown','touchstart'].forEach(e=>addEventListener(e,poke,{passive:true}));
+DB.init().then(()=>{render();poke();}).catch(e=>{$('#main').innerHTML=`<div class="note bad"><b>เปิดระบบไม่ได้</b><br>${esc(errT(e))}</div>`;});
+</script></body></html>
