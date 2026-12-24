@@ -67,7 +67,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer .
 .wait{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;background:#F4F9F8;border-radius:14px;padding:30px 16px;color:var(--mut)}.wait b{color:var(--ink);font-size:18px}
 .ppl{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.ppl>div:first-child{flex:1 1 170px}.ppl strong{font-size:54px;line-height:1.05}.ppl strong small{font-size:.5em}.fig{display:grid;grid-template-columns:repeat(5,26px);gap:8px 9px}.fig svg{display:block}
 .lists{margin-top:22px}.att{background:#FFF8EA;border-color:#F3E3BE}.gd{background:#EEF8F2;border-color:#CFE8DA}.att li,.gd li{border-color:rgba(40,60,60,.12)!important}
-.dt{display:flex;align-items:center;gap:9px;font-size:15px}.dt input,.dt select{color:var(--ink);font-size:16px}.lnk.l{text-align:left}.seg.wrap{flex-wrap:wrap}a.btn{text-decoration:none;display:inline-block}
+.dt{display:flex;align-items:center;gap:9px;font-size:15px}.rgd{color:var(--ink);font-size:16px;cursor:pointer}.top .rgd{margin-left:-4px}.dt input,.dt select{color:var(--ink);font-size:16px}.lnk.l{text-align:left}.seg.wrap{flex-wrap:wrap}a.btn{text-decoration:none;display:inline-block}
 #rt{width:100%;height:170px;font:13px/1.5 Consolas,monospace;border:1px solid #C6D5D5;border-radius:10px;padding:10px;margin-top:12px}
 .tvx{display:none}
 body.tv .w{max-width:1720px}body.tv .top .w{padding-block:20px 92px}body.tv .up{padding-bottom:10px}body.tv .lists,body.tv .more{display:none}body.tv .gg{max-width:250px}body.tv .kc{padding:18px 26px}body.tv .kf{padding-top:4px;margin-top:4px}body.tv .kf:not(:has(span:not(:empty))){display:none}body.tv .kh{margin-bottom:8px}body.tv .gg{max-width:215px}body.tv .gb{padding:9px 14px 10px}body.tv .kc{padding:14px 26px}body.tv .kg{gap:16px}body.tv footer .w{padding-block:9px}body.tv .tools .notv,body.tv .no,body.tv .pii,body.tv .cr,body.tv .sample button{display:none!important}body.tv .tvx{display:inline-block}
@@ -103,7 +103,7 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "988805714907",
   appId: "1:988805714907:web:ab7fee6416c6b3f9b48dfe"
 };
-const VER='2.0.1', FB_VER='11.1.0', MAIL='nbc-od.local', LIVE_DAYS=29, ROW_DAYS=180;
+const VER='2.0.2', FB_VER='11.1.0', MAIL='nbc-od.local', LIVE_DAYS=29, ROW_DAYS=180;
 /* เป้าหมายที่กำหนด 23 ธ.ค. 2026 */
 const TG={proc:90,task:100,od:90};
 
@@ -214,8 +214,16 @@ const grp=b=>b==='approved'||b==='routing'?'proc':b==='swp'?'swp':b==='temporary
 function conc(K){const o={n:K.length,g:{proc:0,swp:0,temp:0,gap:0},b:{}};K.forEach(t=>{o.g[grp(t.b)]++;o.b[t.b]=(o.b[t.b]||0)+1;});o.ok=o.n-o.g.gap;o.p=pc(o.ok,o.n);return o;}
 const lastOf=R=>{const t=today();return R.reduce((m,r)=>r.d<=t&&r.d>m?r.d:m,'');};
 /* วันเริ่มนับคะแนนเฉลี่ย: จำไว้ในเบราว์เซอร์เครื่องนั้น */
-let since=addD(today(),-LIVE_DAYS);try{const v=localStorage.getItem('nbc_od_dash_since');if(/^\d{4}-\d\d-\d\d$/.test(v||''))since=v;}catch(e){}
-function setSince(v){if(!v||v>today())return;since=v;try{localStorage.setItem('nbc_od_dash_since',v);}catch(e){}liveFrom();render();}
+let since=addD(today(),-LIVE_DAYS);try{const v=localStorage.getItem('nbc_od_dash_since');if(/^20\d\d-\d\d-\d\d$/.test(v||''))since=v;}catch(e){}
+/* ช่วงเฉลี่ยสำเร็จรูป เลื่อนตามวันเอง หรือเลือกวันที่เอง (x) */
+const RG=k=>{const t=today(),y=t.slice(0,4),m=+t.slice(5,7);return k==='30'?addD(t,-LIVE_DAYS):k==='m'?t.slice(0,8)+'01':k==='q'?y+'-'+p2(m-(m-1)%3)+'-01':k==='y'?y+'-01-01':since;};
+let rg='30';try{rg=localStorage.getItem('nbc_od_dash_range')||(localStorage.getItem('nbc_od_dash_since')?'x':'30');}catch(e){}if(!['30','m','q','y','x'].includes(rg))rg='30';if(rg!=='x')since=RG(rg);
+function setRange(k){if(k==='x'){const i=document.querySelector('.rgd');rg='x';if(i){i.focus();openD(i);}return;}rg=k;try{localStorage.setItem('nbc_od_dash_range',k);}catch(e){}useSince(RG(k));}
+const openD=i=>{try{i.showPicker();}catch(e){}};
+/* เลือกจากปฏิทินมีผลทันที พิมพ์เองรอให้พิมพ์จบก่อน */
+let _dk=0,_dt;function pickD(i,f){const go=()=>{const v=i.value;if(!v||v<'2020')return;if(v>today()){toast(L('เลือกได้ถึงวันนี้','Choose a date up to today'),1);i.value=today();return;}f(v);};clearTimeout(_dt);if(Date.now()-_dk<1500)_dt=setTimeout(go,1300);else go();}
+function setSince(v){rg='x';try{localStorage.setItem('nbc_od_dash_since',v);localStorage.setItem('nbc_od_dash_range','x');}catch(e){}useSince(v);}
+function useSince(v){since=v;liveFrom();render();}
 function emps(){const m={};((D.tms&&D.tms.emp)||[]).forEach(e=>m[e.id]=e);if(D.live)(D.live.master.emp||[]).forEach(e=>{if(!m[e.id])m[e.id]={id:e.id,c:e.code||'',n:e.name||'',k:e.nick||'',d:'Production',s:e.crew||'',p:e.pos||''};});return m;}
 const eN=e=>{if(!e)return L('ไม่พบในทะเบียน','Not in register');const th=(e.n.match(/\(([^)]*[\u0E00-\u0E7F][^)]*)\)/)||[])[1],en=e.n.replace(/\s*\(.*\)\s*/,'').trim();return lang==='th'&&th?th:en||th;};
 
@@ -274,7 +282,7 @@ const nm=id=>{const e=emps()[id];return eN(e);};
 const names=p=>!p||!p.length?'—':p.map(i=>seeNames()||U&&i===U.empId?esc(nm(i)):L('ไม่แสดงชื่อ','Name hidden')).filter((x,i,a)=>a.indexOf(x)===i).join(', ');
 const shN=s=>s==='day'?L('กลางวัน','Day'):s==='night'?L('กลางคืน','Night'):'';
 const page=(v,t,s,r,body)=>`<div class="band"><div class="w"><div class="row">${v?icon(v):''}<div><h1>${t}</h1><p class="sub">${s}</p></div><span class="sp"></span><div class="row no">${r||''}</div></div></div></div><div class="w stack">${body}</div>`;
-const sinceI=id=>`<label class="dt"><span>${L('เฉลี่ยตั้งแต่','Average since')}</span><input type="date" id="${id}" value="${since}" max="${today()}" onchange="setSince(this.value)"></label>`;
+const sinceI=id=>`<label class="dt"><span>${L('เฉลี่ยตั้งแต่','Average since')}</span><select id="${id}r" aria-label="${L('ช่วงเฉลี่ย','Average period')}" onchange="setRange(this.value)">${[['30',L('30 วันล่าสุด','Last 30 days')],['m',L('ต้นเดือนนี้','Start of this month')],['q',L('ต้นไตรมาสนี้','Start of this quarter')],['y',L('ต้นปีนี้','Start of this year')],['x',L('เลือกวันเอง','Choose a date')]].map(o=>`<option value="${o[0]}" ${rg===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label><input type="date" class="rgd" id="${id}" aria-label="${L('วันที่เริ่มเฉลี่ย','Average start date')}" value="${since}" max="${today()}" onclick="openD(this)" onchange="pickD(this,setSince)">`;
 const two=(a,b)=>`<div class="two">${a}${b}</div>`;
 const gBox=(t,s,p,T,hue,b)=>`<div class="gb"><b>${t}</b><span>${s}</span>${gauge(p,T,hue)}<div class="gt">${vsT(p,T)}<em>${b}</em></div></div>`;
 const tgt=T=>`<span class="tg">${L('เป้าหมาย','Target')} ${T}%</span>`;
@@ -333,7 +341,7 @@ function vDaily(){const live=srcOf()==='od',A=live?liveRows():((D.tms&&D.tms.row
  const as=Object.keys(AREA).map(k=>{const z=sum(R.filter(r=>r.a===k));return{k:AREA[k],v:z.p,n:z.n,tip:`${AREA[k]}\n${z.ok}/${z.n}`};}).filter(x=>x.n),fs=Object.entries(s.f).sort((x,y)=>y[1]-x[1]).map(([k,v])=>({k:L(...WHY[k]),v})),sh=live&&shiftBoard();
  const me=U&&U.empId,PL=Object.values(pplStat(R)).filter(x=>seeNames()||x.id===me).sort((x,y)=>(y.bad+y.miss)-(x.bad+x.miss)||y.n-x.n),pr={};
  R.forEach(r=>{if(r.r==='none')return;const k=r.pn||r.t||'—',x=pr[k]=pr[k]||{k,pn:r.pn,t:r.t,n:0,ok:0,v:0,fx:0};x.n+=r.q;if(r.r==='ok')x.ok+=r.q;if(r.v==='agree')x.v+=r.q;if(r.v==='fix')x.fx+=r.q;});const PR=Object.values(pr).sort((x,y)=>(y.n-y.ok)-(x.n-x.ok)||y.n-x.n),l1=more.p1?PL.length:10,l2=more.p2?PR.length:10;_set=R;
- return page('daily',tt,s0,srcSeg()+`<label class="dt"><span>${L('วันที่','Date')}</span><input type="date" id="dd" value="${d}" max="${today()}" onchange="day.d=this.value;day.all=0;render()"></label>`+(live?sinceI('ds'):'')+crewS('dc',day.c,'day.c=this.value;render()'),`
+ return page('daily',tt,s0,srcSeg()+`<label class="dt"><span>${L('วันที่','Date')}</span><input type="date" id="dd" value="${d}" max="${today()}" onclick="openD(this)" onchange="pickD(this,v=>{day.d=v;day.all=0;render();})"></label>`+(live?sinceI('ds'):'')+crewS('dc',day.c,'day.c=this.value;render()'),`
  <section class="card">${two(gBox('Score Daily',dL(d),a.p,TG.proc,HUE.daily,L(`${N(a.ok)} จาก ${N(a.n)} ฉบับ`,`${N(a.ok)} of ${N(a.n)} documents`)),gBox(L('Score เฉลี่ย','Average score'),dS(st)+' – '+dL(end),b.p,TG.proc,HUE.daily,L(`${N(b.ok)} จาก ${N(b.n)} ฉบับ`,`${N(b.ok)} of ${N(b.n)} documents`)))}</section>
  ${sh?`<section class="card"><h2>${L('สถานะกะ','Shift status')} ${dL(sh.d)}</h2><div class="row" style="margin-top:10px">${sh.L.map(x=>tag(`${shN(x.s)} · Crew ${esc(x.c)}: ${({checked:'✓ '+L('ตรวจแล้ว','Checked'),submitted:L('รอ Senior ตรวจ','Waiting for Senior'),open:L('กำลังบันทึก','In progress')})[x.st]||L('ยังไม่รายงาน','Not reported')}`,({checked:'ok',submitted:'warn',open:'warn'})[x.st]||'bad')).join('')}</div></section>`:''}
  <section class="card"><h2>${L('คะแนนรายวัน','Score by day')}</h2><div class="ch" data-c="day"></div></section>
@@ -423,7 +431,10 @@ let _rz;addEventListener('resize',()=>{clearTimeout(_rz);_rz=setTimeout(()=>docu
 /* ---------- วาดหน้า ---------- */
 function go(v){V=v;scrollTo(0,0);render();}
 function setLang(x){lang=x;try{localStorage.setItem('nbc_od_dash_lang',x);}catch(e){}document.documentElement.lang=x;render();if($('#sheet').classList.contains('on')&&$('#srcs'))sources();}
-let _q=0;const later=()=>{if(_q)return;_q=setTimeout(()=>{_q=0;render();},80);};
+let _q=0;/* กำลังเลือกวันที่หรือรายการอยู่ ข้อมูลใหม่จะรอก่อน ปฏิทินจะได้ไม่ปิดเอง */
+let _use=0;['pointerdown','keydown'].forEach(k=>document.addEventListener(k,e=>{_use=Date.now();if(k==='keydown'&&e.target.type==='date'&&e.key!=='Enter'&&e.key!=='Tab')_dk=_use;},true));
+const picking=()=>{const a=document.activeElement;return a&&a.closest('main')&&(a.type==='date'||a.tagName==='SELECT')&&Date.now()-_use<20000;};
+const later=()=>{if(_q)return;const go=()=>{if(picking()){_q=setTimeout(go,1000);return;}_q=0;render();};_q=setTimeout(go,80);};
 let _tl='';/* ไม่สร้างปุ่มใหม่ทุกครั้งที่ข้อมูลเปลี่ยน ปุ่มจะได้กดติดเสมอ */
 function render(){_rows=null;document.documentElement.lang=lang;const gate=cloud&&!U&&!sample;if(V==='people'&&!showPeople())V='home';
  $('#nav').innerHTML=gate?'':Object.keys(NAV).filter(k=>k!=='people'||showPeople()).map(k=>`<button class="${V===k?'on':''}" ${V===k?'aria-current="page"':''} onclick="go('${k}')">${k==='people'&&!seeNames()?L('ผลของฉัน','My results'):L(...NAV[k])}</button>`).join('');
@@ -551,8 +562,8 @@ function readTrial(wb,file){const z=v=>String(v==null?'':v).trim();for(const sn 
   if(!n)return null;S.master.emp=Object.values(E);S.master.proc=Object.values(P);return{S,n,bad,file};}return null;}
 async function pickTrial(inp){const f=inp.files[0];inp.value='';if(!f)return;let r=null;try{r=readTrial(XLSX.read(await f.arrayBuffer(),{type:'array'}),f.name);}catch(e){console.error(e);}if(!r){toast(L('ไม่พบตารางทดลองในไฟล์นี้ ใช้แบบฟอร์ม OD_Daily_Test_Data.xlsx','No test table in this file. Use OD_Daily_Test_Data.xlsx'),1);return;}
  if(sample){sample=false;for(const x of['tms','bbs'])D[x]=cloud?pubd[x]||await kvG(x)||null:await kvG(x)||null;}
- trial=r;D.live=r.S;const a=Object.values(r.S.tasks).map(t=>t.date).sort()[0];if(a<since)since=a;day={src:'od',d:'',c:'',all:0};closeS();V='home';render();toast(L(`อ่าน ${r.n} งาน${r.bad.length?` · ข้ามแถว ${r.bad.slice(0,8).join(', ')} เพราะข้อมูลไม่ครบ`:''}`,`Read ${r.n} tasks${r.bad.length?`. Skipped rows ${r.bad.slice(0,8).join(', ')}: incomplete`:''}`),r.bad.length);}
-async function endTrial(){trial=null;D.live=LV;since=addD(today(),-LIVE_DAYS);try{since=localStorage.getItem('nbc_od_dash_since')||since;}catch(e){}if(!cloud)await localLive();closeS();render();}
+ trial=r;D.live=r.S;const a=Object.values(r.S.tasks).map(t=>t.date).sort()[0];if(a<since){since=a;rg='x';}day={src:'od',d:'',c:'',all:0};closeS();V='home';render();toast(L(`อ่าน ${r.n} งาน${r.bad.length?` · ข้ามแถว ${r.bad.slice(0,8).join(', ')} เพราะข้อมูลไม่ครบ`:''}`,`Read ${r.n} tasks${r.bad.length?`. Skipped rows ${r.bad.slice(0,8).join(', ')}: incomplete`:''}`),r.bad.length);}
+async function endTrial(){trial=null;D.live=LV;since=addD(today(),-LIVE_DAYS);try{since=localStorage.getItem('nbc_od_dash_since')||since;}catch(e){}if(rg!=='x')since=RG(rg);if(!cloud)await localLive();closeS();render();}
 
 /* ================= ข้อมูลตัวอย่าง: ชื่อและตัวเลขสมมติทั้งหมด ================= */
 function demo(){let r=11;const R=()=>(r=(r*16807)%2147483647)/2147483647,pk=a=>a[Math.floor(R()*a.length)],t=today(),emp=[],rw=[],use=[];
