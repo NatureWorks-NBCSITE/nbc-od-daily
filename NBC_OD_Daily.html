@@ -58,13 +58,15 @@ input[type=text],input[type=password],input[type=date],input[type=time],input[ty
 body.show header,body.show .demo,body.show .noshow,body.show .bar{display:none!important}body.show main{max-width:none;padding:0}body.show .board{border:0;border-radius:0;min-height:100vh;display:flex;align-items:center;justify-content:center}body.show .board svg{width:min(100vw,177.7vh)}
 .x{display:none}body.show .x{display:block;position:fixed;top:8px;right:10px;opacity:.35;z-index:9}body.show .x:hover{opacity:1}
 @media(max-width:600px){main{padding:18px 14px 110px}h1{font-size:20px}#sheet{padding:0}.sh{border-radius:0;min-height:100vh;padding:18px 16px}.who{text-align:left}}
-@media print{@page{size:A4 landscape;margin:8mm}header,.demo,.noshow,.bar,#toast,#sheet,.x{display:none!important}main{padding:0;max-width:none}.board{border:0;overflow:visible}.board svg{min-width:0}}
+#slips{display:none}.bkt td{vertical-align:middle}.bkt select{min-height:38px;padding:4px 8px;font-size:14px}.bkt input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal)}.bkt tr.has td{color:var(--mut)}.pg{height:10px;border-radius:6px;background:#E3E8EC;overflow:hidden;margin:12px 0}.pg i{display:block;height:100%;background:var(--teal)}.pin{font-family:Consolas,monospace;font-size:16px;font-weight:700;letter-spacing:2px}
+@media print{body.slip main{display:none!important}body.slip #slips{display:block}.sg{display:grid;grid-template-columns:repeat(3,1fr);break-after:page}.sg:last-child{break-after:auto}.sl{border:1px dashed #8A97A3;padding:5mm;break-inside:avoid;font-size:11pt;line-height:1.5}.sl b.p{font:700 20pt Consolas,monospace;letter-spacing:3px}.sl small{font-size:9.5pt;overflow-wrap:anywhere}.sh2{font-size:12pt;font-weight:700;margin:0 0 3mm}
+@page{size:A4 landscape;margin:8mm}header,.demo,.noshow,.bar,#toast,#sheet,.x{display:none!important}main{padding:0;max-width:none}.board{border:0;overflow:visible}.board svg{min-width:0}}
 </style></head><body>
 <div class="demo" id="demo" hidden>โหมดทดลอง — ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น ยังไม่แชร์กับเครื่องอื่น</div>
 <header><div class="hd"><button class="ttl" onclick="go('home')">OD Daily</button><nav id="nav" aria-label="เมนูหลัก"></nav><div class="who" id="who"></div></div></header>
-<main id="main"></main><div id="sheet"></div><div id="toast" role="status"></div>
+<main id="main"></main><div id="sheet"></div><div id="toast" role="status"></div><div id="slips"></div>
 <script>
-/* ================= NBC OD Daily v1.0 =================
+/* ================= NBC OD Daily v1.1 =================
    ใส่ค่า Firebase ของโปรเจกต์ใหม่ตรงนี้ · ถ้าเป็น null ระบบทำงานเป็น "โหมดทดลอง" เก็บในเครื่องนี้เท่านั้น */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyAFNdQdgBNKLxsb6kKaIEpwTso7F4sOanA",
@@ -79,7 +81,7 @@ const FIREBASE_CONFIG = {
   apiKey: "...", authDomain: "nbc-od-daily.firebaseapp.com", projectId: "nbc-od-daily", appId: "..."
 };
 */
-const APP_VERSION='1.0', FB_VER='11.1.0', MAIL_DOMAIN='nbc-od.local', IDLE_MIN=30;
+const APP_VERSION='1.1', FB_VER='11.1.0', MAIL_DOMAIN='nbc-od.local', IDLE_MIN=30;
 const DEF_CFG={dayStart:'07:00',nightStart:'19:00',target:98.5,minTasks:8,sampleMin:3,samplePct:10,
  areas:[{k:'Fermentation',line:'LA'},{k:'Purification',line:'LA'},{k:'Lactide',line:'LP'},{k:'Polymer',line:'LP'},{k:'Utility',line:''},{k:'Other',line:''}]};
 const LINES={LA:'Lactic Acid',LP:'Lactide & Polymer','':'ยังไม่กำหนด'};
@@ -177,7 +179,8 @@ const Fire={demo:false,subs:[],from:null,
   for(const f of['app','auth','firestore'])await new Promise((ok,no)=>{const s=document.createElement('script');s.src=b+f+'-compat.js';s.onload=ok;s.onerror=()=>no(new Error('โหลด Firebase ไม่ได้ ตรวจอินเทอร์เน็ตหรือ Firewall'));document.head.appendChild(s);});
   this.setup();},
  setup(){firebase.initializeApp(FIREBASE_CONFIG);this.db=firebase.firestore();this.au=firebase.auth();
-  this.db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+  /* แท็บแรกเก็บคิวออฟไลน์ แท็บอื่นต่อเน็ตของตัวเอง: ถ้าใช้คิวร่วมกัน แท็บอื่นจะส่งคำขอด้วยสิทธิ์ของแท็บแรก */
+  this.db.enablePersistence().catch(()=>{});
   /* เครื่องในห้องควบคุมใช้ร่วมกัน: ปิดเบราว์เซอร์ = ออกจากระบบ */
   this.au.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(()=>{});
   this.au.onAuthStateChanged(async u=>{ if(!u||this.busy)return; try{await this.enter(u);}catch(e){toast(errT(e),1);} });},
@@ -207,9 +210,11 @@ const Fire={demo:false,subs:[],from:null,
  async logout(){this.stop();S.tasks={};S.shifts={};S.verify={};await this.au.signOut();},
  /* สร้างบัญชีผ่าน app ตัวที่สอง เพื่อไม่ให้ผู้ดูแลหลุดจากระบบ */
  async mk(code,v,pin){const a=firebase.initializeApp(FIREBASE_CONFIG,'mk'+Date.now());try{await a.auth().setPersistence('none');const c=await a.auth().createUserWithEmailAndPassword(this.mail(code,v),pin);return c.user.uid;}finally{await a.delete().catch(()=>{});}},
- async createUser(u,pin){const l=await this.db.doc('logins/'+u.code).get();const v=l.exists?l.data().v+1:1;const id=await this.mk(u.code,v,pin);
+ /* ถ้าครั้งก่อนสร้างค้างไว้ครึ่งทาง อีเมลรุ่นนั้นถูกใช้แล้ว ให้ข้ามไปรุ่นถัดไป */
+ async mkN(code,v,pin){for(let i=0;;i++)try{return{v:v+i,id:await this.mk(code,v+i,pin)};}catch(e){if(i>4||!/email-already/.test(e.code||''))throw e;}},
+ async createUser(u,pin){const l=await this.db.doc('logins/'+u.code).get();const{v,id}=await this.mkN(u.code,l.exists?l.data().v+1:1,pin);
   const o={...u};delete o.uid;await this.put([['users',id,o],['logins',u.code,{v}]]);},
- async resetPin(u,pin){const l=await this.db.doc('logins/'+u.code).get();const v=(l.exists?l.data().v:1)+1;const id=await this.mk(u.code,v,pin);
+ async resetPin(u,pin){const l=await this.db.doc('logins/'+u.code).get();const{v,id}=await this.mkN(u.code,(l.exists?l.data().v:1)+1,pin);
   const o={...u};delete o.uid;await this.put([['users',id,{...o,active:true}],['users',u.uid,{...o,active:false,replaced:true}],['logins',u.code,{v}]]);},
  async loadLog(){const q=await this.db.collection('log').orderBy('at','desc').limit(100).get();return q.docs.map(d=>d.data());}};
 const DB=FIREBASE_CONFIG?Fire:Local;
@@ -272,7 +277,7 @@ function login(v){want=v;
  sheet(`<h1>เข้าสู่ระบบ</h1><label class="f" for="lc">รหัสพนักงาน</label><input type="text" id="lc" autocapitalize="characters" placeholder="NBC0000"><label class="f" for="lp">PIN 6 หลัก</label><input type="password" id="lp" inputmode="numeric" maxlength="12" onkeydown="if(event.key==='Enter')doLogin()"><div class="note bad" id="le" hidden></div><div class="sf"><button class="btn o" onclick="closeS()">ยกเลิก</button><button class="btn" id="lb" onclick="doLogin()">เข้าสู่ระบบ</button></div>`);$('#lc').focus();}
 function demoIn(c){U={...S.users[c],uid:c};V=can(want)&&want!=='home'?want:homeFor(U.role);closeS();render();}
 async function doLogin(){const b=$('#lb');b.disabled=true;try{await DB.login($('#lc').value,$('#lp').value);if(can(want)&&want!=='home')V=want;closeS();render();}catch(e){b.disabled=false;const x=$('#le');x.hidden=false;x.textContent=errT(e);}}
-async function logout(){U=null;V='home';sel={};mgr={date:null,line:''};dash={mode:'day',date:null,line:''};closeS();await DB.logout();render();}
+async function logout(){bk=null;U=null;V='home';sel={};mgr={date:null,line:''};dash={mode:'day',date:null,line:''};closeS();await DB.logout();render();}
 
 /* ---------- Sheet ---------- */
 function sheet(h){$('#sheet').innerHTML=`<div class="sh" role="dialog" aria-modal="true">${h}</div>`;$('#sheet').className='on';$('#sheet').scrollTop=0;}
@@ -500,7 +505,7 @@ function xls(){save(xlsx(xlsRows()),fname('xlsx'));toast('ส่งออก Exc
 
 /* ================= 5) ผู้ดูแลระบบ ================= */
 function vAdmin(){const c=cfg(),t=admTab;return`<h1>ตั้งค่าระบบ</h1><div class="chips" style="margin:14px 0 20px">${[['users','ผู้ใช้งาน'],['link','เชื่อมกับ TMS'],['rule','เกณฑ์และพื้นที่'],['log','ประวัติ']].map(x=>`<button class="chip ${t===x[0]?'on':''}" onclick="admTab='${x[0]}';${x[0]==='log'?'loadLog()':'render()'}">${x[1]}</button>`).join('')}</div>
- ${t==='users'?`<div class="row"><p class="sub">${Object.values(S.users).filter(u=>u.active).length} บัญชีที่เปิดใช้งาน</p><span class="sp"></span><button class="btn" onclick="userF()">เพิ่มผู้ใช้</button></div><div class="tw" style="margin-top:12px"><table><thead><tr><th>รหัส</th><th>ชื่อ</th><th>หน้าที่</th><th>ส่วนงาน</th><th></th></tr></thead><tbody>${Object.entries(S.users).filter(([,u])=>!u.replaced).sort((a,b)=>a[1].role.localeCompare(b[1].role)).map(([id,u])=>`<tr style="${u.active?'':'opacity:.5'}"><td>${esc(u.code)}</td><td>${esc(u.name)}</td><td>${ROLES[u.role]}</td><td>${u.role==='manager'?(LINES[u.line||'']):''}</td><td class="row">${DB.demo?'':`<button class="btn o s" onclick="pinF('${id}')">ตั้ง PIN ใหม่</button>`}<button class="btn o s" onclick="actU('${id}')">${u.active?'ปิดบัญชี':'เปิดบัญชี'}</button></td></tr>`).join('')}</tbody></table></div>`
+ ${t==='users'&&bk?vBulk():t==='users'?`<div class="row"><p class="sub">${Object.values(S.users).filter(u=>u.active).length} บัญชีที่เปิดใช้งาน</p><span class="sp"></span><button class="btn o" onclick="userF()">เพิ่มทีละคน</button><button class="btn" onclick="bkOpen()">เพิ่มหลายคน</button></div><div class="tw" style="margin-top:12px"><table><thead><tr><th>รหัส</th><th>ชื่อ</th><th>หน้าที่</th><th>ส่วนงาน</th><th></th></tr></thead><tbody>${Object.entries(S.users).filter(([,u])=>!u.replaced).sort((a,b)=>a[1].role.localeCompare(b[1].role)).map(([id,u])=>`<tr style="${u.active?'':'opacity:.5'}"><td>${esc(u.code)}</td><td>${esc(u.name)}</td><td>${ROLES[u.role]}</td><td>${u.role==='manager'?(LINES[u.line||'']):''}</td><td class="row">${DB.demo?'':`<button class="btn o s" onclick="pinF('${id}')">ตั้ง PIN ใหม่</button>`}<button class="btn o s" onclick="actU('${id}')">${u.active?'ปิดบัญชี':'เปิดบัญชี'}</button></td></tr>`).join('')}</tbody></table></div>`
  :t==='link'?`<div class="card"><h2 style="margin-top:0">1. รับทะเบียนจาก TMS</h2><p class="sub">รายชื่อพนักงาน Production, ทะเบียน Procedure และปฏิทินกะ · ส่งออกได้จากแท็บ “OD Daily” ใน TMS</p><p style="margin:10px 0">ในระบบตอนนี้: พนักงาน ${S.master.emp.length} คน · Procedure ${S.master.proc.length} ฉบับ · ปฏิทินกะถึง ${thD(Object.keys(S.master.cal||{}).sort().pop())}</p><input type="file" id="mf" accept=".json" onchange="impMaster(this)"></div>
  <div class="card" style="margin-top:14px"><h2 style="margin-top:0">2. ส่งผลกลับเข้า TMS</h2><p class="sub">ส่งเฉพาะกะที่ Senior ปิดการตรวจแล้ว ส่งซ้ำช่วงเดิมได้ TMS จะอัปเดตรายการเดิม ไม่เพิ่มซ้ำ</p><div class="row" style="margin-top:12px"><input type="date" id="xf" aria-label="ตั้งแต่" value="${addD(DAY1(),-7)}"><span>ถึง</span><input type="date" id="xt" aria-label="ถึง" value="${addD(DAY1(),-1)}"><button class="btn" onclick="expTms()">ส่งออกไฟล์ให้ TMS</button></div></div>
  ${DB.demo?`<p style="margin-top:16px"><button class="btn badc s" onclick="if(confirm('ล้างข้อมูลทดลองในเครื่องนี้ แล้วเริ่มใหม่?')){localStorage.removeItem(LK);location.reload()}">ล้างข้อมูลทดลอง</button></p>`:''}`
@@ -517,6 +522,57 @@ async function saveU(){const e=S.master.emp.find(x=>x.code===$('#ue').value.trim
  if(u.role==='manager'&&!u.line)return toast('เลือกส่วนงานของ Production Manager',1);if(Object.values(S.users).some(x=>x.code===u.code&&!x.replaced))return toast('มีบัญชีของรหัสนี้แล้ว',1);const pin=$('#up')?$('#up').value.trim():'';if(!DB.demo&&!/^\d{6,}$/.test(pin))return toast('PIN ต้องเป็นตัวเลขอย่างน้อย 6 หลัก',1);
  $('#ub').disabled=true;try{await DB.createUser(u,pin);await put([lg('สร้างบัญชี',u.code,ROLES[u.role])],'สร้างบัญชีแล้ว');closeS();render();}catch(x){$('#ub').disabled=false;toast(errT(x),1);}}
 async function pinF(id){const p=prompt('PIN ใหม่ (ตัวเลขอย่างน้อย 6 หลัก)');if(!p)return;if(!/^\d{6,}$/.test(p))return toast('PIN ต้องเป็นตัวเลขอย่างน้อย 6 หลัก',1);try{await DB.resetPin({...S.users[id],uid:id},p);await put([lg('ตั้ง PIN ใหม่',S.users[id]?S.users[id].code:id)],'ตั้ง PIN ใหม่แล้ว');}catch(e){toast(errT(e),1);}}
+/* ---------- เพิ่มหลายคนจากทะเบียน: PIN อยู่ในหน้าจอนี้เท่านั้น ไม่บันทึกลงฐานข้อมูล ---------- */
+let bk=null;const LKU='nbc_od_daily_link';
+const bkRole=p=>/^(senior|sr\.?) .*tech|^senior tech/i.test(p)?'senior':/production manager/i.test(p)?'manager':/technician/i.test(p)?'tech':'';
+const bkLine=p=>/lactide|polymer/i.test(p)?'LP':/lactic/i.test(p)?'LA':'';
+const bkCode=e=>String(e.code||'').trim().toUpperCase();
+const bkHas=()=>new Set(Object.values(S.users).filter(u=>!u.replaced).map(u=>u.code));
+function bkOpen(){if(!S.master.emp.length){toast('ยังไม่มีทะเบียนพนักงาน รับจาก TMS ในแท็บ “เชื่อมกับ TMS” ก่อน',1);admTab='link';render();return;}
+ let l='';try{l=localStorage.getItem(LKU)||'';}catch(e){}if(!l&&location.protocol==='https:')l=location.origin+location.pathname;
+ bk={f:'all',q:'',on:{},ro:{},ln:{},run:0,n:0,res:null,stop:'',saved:false,link:l};S.master.emp.forEach(e=>{bk.ro[e.id]=bkRole(e.pos);bk.ln[e.id]=bkLine(e.pos);});scrollTo(0,0);render();}
+const BF=[['all','ทั้งหมด'],['A','Crew A'],['B','Crew B'],['C','Crew C'],['D','Crew D'],['senior','Senior'],['manager','Manager'],['none','ยังไม่ระบุหน้าที่']];
+const bkIn=(e,f)=>f==='all'||(f==='none'?!bk.ro[e.id]:/^[A-D]$/.test(f)?e.crew===f:bk.ro[e.id]===f);
+const bkShow=()=>{const h=bkHas(),q=norm(bk.q);return S.master.emp.filter(e=>!h.has(bkCode(e))&&bkIn(e,bk.f)&&(!q||norm(e.code+' '+e.name+' '+e.nick).includes(q))).sort((a,b)=>(a.crew||'Z').localeCompare(b.crew||'Z')||bkCode(a).localeCompare(bkCode(b),'en',{numeric:true}));};
+const bkPick=()=>{const h=bkHas();return S.master.emp.filter(e=>bk.on[e.id]&&!h.has(bkCode(e)));};
+const bkBad=e=>!bk.ro[e.id]?'เลือกหน้าที่':bk.ro[e.id]==='manager'&&!bk.ln[e.id]?'เลือกส่วนงาน':'';
+function bkAll(v){bkShow().forEach(e=>{if(v&&!bk.ro[e.id])return;bk.on[e.id]=v;});render();}
+function bkSet(id,v){bk.ro[id]=v;bk.on[id]=!!v;render();}
+function vBulk(){if(bk.run)return`<h2>กำลังสร้างบัญชี</h2><p role="status">${bk.n} จาก ${bk.tot} คน อย่าปิดหน้านี้</p><div class="pg"><i style="width:${bk.n/bk.tot*100}%"></i></div><button class="btn o" onclick="bk.halt=1;this.disabled=true">หยุดหลังคนนี้</button>`;
+ if(bk.res)return vBulkRes();
+ const L=bkShow(),P=bkPick(),bad=P.filter(bkBad),h=bkHas(),left=S.master.emp.filter(e=>!h.has(bkCode(e))).length;
+ return`<div class="row"><h2 style="margin:0">เพิ่มหลายคนจากทะเบียน</h2><span class="sp"></span><button class="btn o s" onclick="bk=null;render()">กลับ</button></div><p class="sub" style="margin-top:6px">ยังไม่มีบัญชี ${left} คน จากทะเบียน ${S.master.emp.length} คน · หน้าที่เดาจากตำแหน่ง ตรวจก่อนสร้าง</p>
+ <div class="chips" style="margin:14px 0 10px">${BF.map(([k,t])=>`<button class="chip ${bk.f===k?'on':''}" onclick="bk.f='${k}';render()">${t} ${S.master.emp.filter(e=>!h.has(bkCode(e))&&bkIn(e,k)).length}</button>`).join('')}</div>
+ <div class="row" style="margin-bottom:10px"><input type="search" id="bq" aria-label="ค้นหา" placeholder="ค้นรหัสหรือชื่อ" value="${esc(bk.q)}" onchange="bk.q=this.value;render()"><button class="btn o s" onclick="bkAll(true)">เลือกที่แสดงทั้งหมด</button><button class="btn o s" onclick="bkAll(false)">ไม่เลือก</button></div>
+ ${L.length?`<div class="tw"><table class="bkt"><thead><tr><th></th><th>รหัส</th><th>ชื่อ</th><th>Crew</th><th>ตำแหน่ง</th><th>หน้าที่ใน OD Daily</th><th>ส่วนงาน</th></tr></thead><tbody>${L.map(e=>`<tr><td><input type="checkbox" id="b_${esc(e.id)}" aria-label="เลือก ${esc(e.code)}" ${bk.on[e.id]?'checked':''} onchange="bk.on['${esc(e.id)}']=this.checked;render()"></td><td>${esc(bkCode(e))}</td><td><label for="b_${esc(e.id)}">${esc(eName(e.id))}</label></td><td>${esc(e.crew||'—')}</td><td>${esc(e.pos)}</td><td><select id="r_${esc(e.id)}" aria-label="หน้าที่ของ ${esc(e.code)}" onchange="bkSet('${esc(e.id)}',this.value)"><option value="">เลือกหน้าที่</option>${Object.entries(ROLES).filter(([k])=>k!=='admin').map(([k,v])=>`<option value="${k}" ${bk.ro[e.id]===k?'selected':''}>${v}</option>`).join('')}</select></td><td>${bk.ro[e.id]==='manager'?`<select id="l_${esc(e.id)}" aria-label="ส่วนงานของ ${esc(e.code)}" onchange="bk.ln['${esc(e.id)}']=this.value;render()"><option value="">เลือกส่วนงาน</option>${['LA','LP'].map(k=>`<option value="${k}" ${bk.ln[e.id]===k?'selected':''}>${LINES[k]}</option>`).join('')}</select>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">ไม่มีคนที่ต้องเพิ่มในรายการนี้</div>'}
+ <div class="bar noshow"><div><b>เลือกแล้ว ${P.length} คน</b>${bad.length?`<span class="sub" style="color:var(--bad)">${bad.length} คนยังไม่ครบ: ${bad.slice(0,3).map(e=>esc(bkCode(e))+' '+bkBad(e)).join(', ')}</span>`:''}<span class="sp"></span><button class="btn" id="bgo" ${!P.length||bad.length?'disabled':''} onclick="bkRun()">สร้าง ${P.length} บัญชี</button></div></div>`;}
+/* PIN 6 หลักจากตัวสุ่มของระบบ ไม่ซ้ำกันในชุด ไม่ใช่เลขเรียงหรือเลขซ้ำ และไม่มีเลขรหัสพนักงาน */
+function bkPin(code,used){const n=code.replace(/\D/g,'');for(;;){const a=new Uint32Array(1);crypto.getRandomValues(a);if(a[0]>=4294000000)continue;const p=String(a[0]%1e6).padStart(6,'0');
+  if(new Set(p).size<4||'01234567890'.includes(p)||'09876543210'.includes(p)||(n.length>2&&p.includes(n))||used.has(p))continue;used.add(p);return p;}}
+const bkErr=e=>{const c=e&&e.code||'';return/too-many|quota/.test(c)?'Firebase จำกัดจำนวนบัญชีที่สร้างต่อชั่วโมง รอประมาณ 1 ชั่วโมงแล้วกลับมาเพิ่มคนที่เหลือ':/operation-not-allowed|admin-restricted/.test(c)?'Firebase ปิดการสร้างบัญชีอยู่ ตรวจ Authentication → Settings → User actions ให้เปิด Enable create':errT(e);};
+async function bkRun(){const P=bkPick();if(!P.length||P.some(bkBad))return;if(!navigator.onLine)return toast('ต้องต่ออินเทอร์เน็ตก่อนสร้างบัญชี',1);
+ if(!confirm(`สร้าง ${P.length} บัญชี\n\nเมื่อเสร็จ ระบบจะดาวน์โหลดไฟล์ Excel ที่มี PIN ให้หนึ่งครั้ง หลังปิดหน้าผลแล้วจะดู PIN ย้อนหลังไม่ได้`))return;
+ const b=bk,used=new Set(),R=[];Object.assign(b,{run:1,n:0,tot:P.length,halt:0,stop:''});render();
+ for(const e of P){if(b.halt){b.stop='หยุดตามที่สั่ง';break;}if(!U)return bkKeep(R);poke();
+  const u={code:bkCode(e),name:eName(e.id),role:b.ro[e.id],line:b.ro[e.id]==='manager'?b.ln[e.id]:'',empId:e.id,active:true},pin=bkPin(u.code,used);
+  try{if(!navigator.onLine)throw{code:'network'};await DB.createUser(u,pin);}catch(x){b.stop=u.code+': '+bkErr(x);break;}
+  R.push({...u,crew:e.crew||'',pin});b.n++;DB.put([lg('สร้างบัญชี',u.code,ROLES[u.role])]).catch(()=>{});}
+ b.run=0;b.left=P.length-R.length;P.slice(0,R.length).forEach(e=>delete b.on[e.id]);if(R.length){b.res=R;bkXls(R);}else toast(b.stop||'ไม่ได้สร้างบัญชี',1);scrollTo(0,0);render();}
+/* ถูกออกจากระบบกลางคัน: บัญชีที่สร้างแล้วต้องไม่เสีย PIN ไป */
+function bkKeep(R){if(R.length)bkXls(R);}
+const bkSort=R=>[...R].sort((a,b)=>(a.crew||'Z').localeCompare(b.crew||'Z')||a.code.localeCompare(b.code,'en',{numeric:true}));
+function bkXls(R){save(xlsx([{n:'Accounts',w:[13,34,8,26,20,12],r:[['Employee ID','Name','Crew','Role','Area','PIN'],...bkSort(R).map(u=>[u.code,u.name,u.crew,ROLES[u.role],u.line?LINES[u.line]:'',u.pin])]}]),'NBC_OD_Daily_PIN_'+ymd(new Date())+'_'+hm(now()).replace(':','')+'.xlsx');}
+function vBulkRes(){const R=bkSort(bk.res);return`<h2 style="margin-top:0">สร้างแล้ว ${R.length} บัญชี</h2>${bk.stop?`<div class="note bad"><b>เหลืออีก ${bk.left} คน</b><br>${esc(bk.stop)}</div>`:''}
+ <div class="note warn">ดาวน์โหลดไฟล์ PIN ให้แล้ว เก็บไว้ในที่ที่คุณเปิดได้คนเดียว และลบเมื่อแจกครบ หลังปิดหน้านี้จะดู PIN ย้อนหลังไม่ได้ ถ้าลืมให้กด “ตั้ง PIN ใหม่” รายคน</div>
+ <label class="f" for="bl">ลิงก์ OD Daily <small>พิมพ์ลงในใบแจก</small></label><input type="text" id="bl" value="${esc(bk.link)}" placeholder="https://" onchange="bkLink(this.value)">
+ <div class="row" style="margin:14px 0"><button class="btn" onclick="bkPrint()">พิมพ์ใบแจก PIN</button><button class="btn o" onclick="bkXls(bk.res)">ดาวน์โหลด Excel อีกครั้ง</button><span class="sp"></span><button class="btn o" onclick="bkDone()">เสร็จแล้ว</button></div>
+ <div class="tw"><table class="bkt"><thead><tr><th>รหัส</th><th>ชื่อ</th><th>Crew</th><th>หน้าที่</th><th>PIN</th></tr></thead><tbody>${R.map(u=>`<tr><td>${esc(u.code)}</td><td>${esc(u.name)}</td><td>${esc(u.crew||'—')}</td><td>${ROLES[u.role]}${u.line?' · '+LINES[u.line]:''}</td><td class="pin">${u.pin}</td></tr>`).join('')}</tbody></table></div>`;}
+function bkLink(v){bk.link=v.trim();try{localStorage.setItem(LKU,bk.link);}catch(e){}}
+function bkDone(){if(!confirm('ปิดหน้านี้แล้วจะดู PIN ย้อนหลังไม่ได้ มีไฟล์ Excel หรือพิมพ์ใบแจกแล้วใช่ไหม?'))return;bk=null;render();}
+function bkPrint(){const R=bkSort(bk.res),g={};R.forEach(u=>(g[u.crew||'-']=g[u.crew||'-']||[]).push(u));
+ $('#slips').innerHTML=Object.entries(g).map(([c,L])=>`<p class="sh2">${c==='-'?'ไม่ระบุ Crew':'Crew '+c} · ${L.length} คน</p><div class="sg">${L.map(u=>`<div class="sl"><b>${esc(u.name)}</b><br>รหัส ${esc(u.code)}<br>PIN <b class="p">${u.pin}</b><br><small>OD Daily · ${ROLES[u.role]}${bk.link?'<br>'+esc(bk.link):''}<br>เก็บ PIN ไว้คนเดียว ถ้าลืมให้แจ้งผู้ดูแลระบบ</small></div>`).join('')}</div>`).join('');
+ document.body.classList.add('slip');const end=()=>{document.body.classList.remove('slip');$('#slips').innerHTML='';removeEventListener('afterprint',end);};addEventListener('afterprint',end);print();}
+addEventListener('beforeunload',e=>{if(bk&&(bk.run||bk.res)){e.preventDefault();e.returnValue='';}});
 async function actU(id){const u=clean(S.users[id]);if(id===U.uid)return toast('ปิดบัญชีของตัวเองไม่ได้',1);delete u.uid;u.active=!u.active;await put([['users',id,u],lg(u.active?'เปิดบัญชี':'ปิดบัญชี',u.code)],'บันทึกแล้ว');}
 function impMaster(inp){const f=inp.files[0];if(!f)return;f.text().then(async s=>{let d;try{d=JSON.parse(s);}catch(e){}if(!d||d.type!=='nbc_od_master'||!Array.isArray(d.emp)||!Array.isArray(d.proc))return toast('ไฟล์ไม่ถูกต้อง ต้องเป็นไฟล์ทะเบียนที่ส่งออกจาก TMS',1);
  const gone=S.master.emp.filter(e=>!d.emp.some(x=>x.id===e.id)).length;if(!confirm(`นำเข้าพนักงาน ${d.emp.length} คน · Procedure ${d.proc.length} ฉบับ\nรายชื่อเดิมที่ไม่อยู่ในไฟล์ใหม่ ${gone} คน จะไม่ให้เลือกอีก${DB.demo?'\n\nโหมดทดลอง: งานสมมติทั้งหมดจะถูกล้าง':''}`))return;
